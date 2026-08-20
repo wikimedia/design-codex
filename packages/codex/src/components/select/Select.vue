@@ -359,6 +359,7 @@ export default defineComponent( {
 	background-size: @size-icon-x-small;
 	/* stylelint-disable-next-line plugin/no-unsupported-browser-features */
 	background-size: calc( ~'max( @{size-icon-x-small}, @{min-size-icon-x-small} )' );
+	max-width: @size-full;
 
 	&:disabled {
 		.cdx-mixin-select__handle--disabled();
