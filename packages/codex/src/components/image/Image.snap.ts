@@ -30,10 +30,7 @@ exports[`Image > matches the snapshot > Case 0 renders in the default state with
         <!-- eslint-disable vue/no-v-html -->
         <g>
           <path
-            d="M15 15H5l3.5-4 2 2L15 8z"
-          />
-          <path
-            d="M19 19H1V1h18zM3 17h14V3H3z"
+            d="M1 1h18v18H1zm2 2v14h14V3zm5.5 8 2 2L15 8v7H5z"
           />
           <circle
             cx="6.5"
@@ -77,10 +74,7 @@ exports[`Image > matches the snapshot > Case 1 renders with a custom aspect rati
         <!-- eslint-disable vue/no-v-html -->
         <g>
           <path
-            d="M15 15H5l3.5-4 2 2L15 8z"
-          />
-          <path
-            d="M19 19H1V1h18zM3 17h14V3H3z"
+            d="M1 1h18v18H1zm2 2v14h14V3zm5.5 8 2 2L15 8v7H5z"
           />
           <circle
             cx="6.5"

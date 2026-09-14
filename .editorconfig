@@ -15,6 +15,9 @@ indent_size = 4
 max_line_length = 100
 trim_trailing_whitespace = true
 
+[*.snap.ts]
+trim_trailing_whitespace = false
+
 [*.md]
 charset = utf-8
 max_line_length = 100
