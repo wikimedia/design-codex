@@ -235,16 +235,19 @@ module.exports = defineConfig( [
 		}
 	},
 	{
-		files: [ 'packages/codex/**/*.ts', 'packages/codex/**/*.js', 'packages/codex/**/*.mjs' ],
+		files: [ 'packages/codex/**/*.ts', 'packages/codex/**/*.js' ],
 		ignores: [ 'packages/codex/src/**' ],
 		extends: [ wikimedia( 'common', 'node' ) ],
 		rules: {
 			strict: 'off',
-			'security/detect-non-literal-fs-filename': 'off'
+			'security/detect-non-literal-fs-filename': 'off',
+			'no-underscore-dangle': [ 'error', {
+				allow: [ '__dirname' ]
+			} ]
 		}
 	},
 	{
-		files: [ 'packages/codex/**/*.js', 'packages/codex/**/*.mjs' ],
+		files: [ 'packages/codex/**/*.js' ],
 		ignores: [ 'packages/codex/src/**' ],
 		rules: {
 			'jsdoc/valid-types': 'off'
@@ -291,7 +294,7 @@ module.exports = defineConfig( [
 
 	// codex-docs (was packages/codex-docs/.eslintrc.json)
 	{
-		files: [ 'packages/codex-docs/**/*.ts', 'packages/codex-docs/**/*.js', 'packages/codex-docs/**/*.mjs' ],
+		files: [ 'packages/codex-docs/**/*.ts', 'packages/codex-docs/**/*.js' ],
 		extends: [ wikimedia( 'common', 'node' ) ],
 		rules: {
 			strict: 'off',
@@ -320,7 +323,7 @@ module.exports = defineConfig( [
 		}
 	},
 	{
-		files: [ 'packages/codex-docs/**/*.js', 'packages/codex-docs/**/*.mjs' ],
+		files: [ 'packages/codex-docs/**/*.js' ],
 		rules: {
 			'jsdoc/valid-types': 'off',
 			'jsdoc/no-undefined-types': 'off',

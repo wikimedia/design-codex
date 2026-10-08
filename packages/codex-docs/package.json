@@ -16,7 +16,7 @@
 		"vitepress:dev": "vitepress dev docs ${npm_config_port+--port=${npm_config_port}}",
 		"docgen:build": "node -e \"require( 'fs-extra' ).emptyDir( 'docs/components/demos/' );\" && vue-docgen",
 		"docgen:dev": "vue-docgen --watch",
-		"mw-examples:build": "npm run mw-examples:clean && node ./generateMWExamples.mjs && eslint --fix component-demos/*/examples-mw/",
+		"mw-examples:build": "npm run mw-examples:clean && node ./generateMWExamples.js && eslint --fix component-demos/*/examples-mw/",
 		"mw-examples:clean": "rm -rf component-demos/*/examples-mw/",
 		"mw-examples:dev": "npm-watch mw-examples:build",
 		"lint": "npm run lint:svg && npm run lint:ts",

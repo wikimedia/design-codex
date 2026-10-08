@@ -6,7 +6,7 @@
  *
  * @example
  * import { build } from 'vite';
- * import emitAllowlist from './vite-plugin-emit-allowlist.mjs';
+ * import emitAllowlist from './vite-plugin-emit-allowlist.js';
  *
  * const config = {
  *    plugins: [

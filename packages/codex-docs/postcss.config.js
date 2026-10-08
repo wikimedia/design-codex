@@ -4,8 +4,8 @@
  * files in the docs package.
  *
  * Note this PostCSS config is ONLY used for building the VitePress docs site. It is NOT used for
- * building the 'codex-demos.*.css' files; those use a separate PostCSS config provided by build.mjs
- * (see also build/utils.mjs in the Codex package).
+ * building the 'codex-demos.*.css' files; those use a separate PostCSS config provided by build.js
+ * (see also build/utils.js in the Codex package).
  */
 import autoprefixer from 'autoprefixer';
 import postcssRtlcss from 'postcss-rtlcss';

@@ -2,7 +2,7 @@ import { build, mergeConfig } from 'vite';
 import autoprefixer from 'autoprefixer';
 import rtlcss from 'rtlcss';
 import postcssRTLCSS from 'postcss-rtlcss';
-import emitAllowlist from './vite-plugin-emit-allowlist.mjs';
+import emitAllowlist from './vite-plugin-emit-allowlist.js';
 
 /**
  * Build Codex (or a sub-set of it) as a set of bundled library files

@@ -2,12 +2,12 @@ import { resolve } from 'path';
 import * as url from 'url';
 import { build, mergeConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
-import copyFiles from './vite-plugin-copy-files.mjs';
+import copyFiles from './vite-plugin-copy-files.js';
 import autoprefixer from 'autoprefixer';
 import postcssRtlcss from 'postcss-rtlcss';
-import { codexIconNames, getLibEntries } from './build/utils.mjs';
-import generateCodexBundle from './build/generateCodexBundle.mjs';
-import emitAllowlist from './build/vite-plugin-emit-allowlist.mjs';
+import { codexIconNames, getLibEntries } from './build/utils.js';
+import generateCodexBundle from './build/generateCodexBundle.js';
+import emitAllowlist from './build/vite-plugin-emit-allowlist.js';
 import { readdirSync } from 'fs';
 
 const __dirname = url.fileURLToPath( /** @type {url.URL} */ ( new URL( '.', import.meta.url ) ) );

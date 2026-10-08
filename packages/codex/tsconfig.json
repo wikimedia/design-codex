@@ -21,11 +21,10 @@
 		"src/**/*.d.ts",
 		"src/**/*.vue",
 		"build/**/*.ts",
-		"build/**/*.mjs",
+		"build/**/*.js",
 		"demos/**/*.ts",
 		"./*.ts",
-		"./*.js",
-		"./*.mjs"
+		"./*.js"
 	],
 	"exclude": [ "cypress.config.ts" ]
 }
