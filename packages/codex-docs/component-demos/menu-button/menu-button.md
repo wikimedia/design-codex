@@ -232,9 +232,24 @@ following features from those components in the MenuButton component:
 
 | Key | Function |
 | -- | -- |
-| <kbd>Enter</kbd> | If the focus is placed on the button, it opens and closes the menu. If the focus is placed on any of the options within the displayed menu, it activates that option. |
-| <kbd>Space</kbd> | If the focus is placed on the button, it opens and closes the menu. |
-| <kbd>Down arrow</kbd> / <kbd>Up arrow</kbd> | If the menu is displayed, it navigates through menu options. |
-| <kbd>Esc</kbd> | It closes the menu when it is open. |
-| <kbd>Home</kbd> | Optionally, it moves the focus to the first option. Optionally, in a single-select listbox, selection may also move with focus. Supporting this key is strongly recommended for lists with more than five options. |
-| <kbd>End</kbd> | Optionally, it moves the focus to the last option. Optionally, in a single-select listbox, selection may also move with focus. Supporting this key is strongly recommended for lists with more than five options. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | If the focus is placed on the button, it opens the menu and moves the focus to the first option. If the focus is placed on any of the options within the displayed menu, it activates that option, closes the menu, and moves the focus back to the button. In a multi-select menu, <kbd>Space</kbd> toggles the option and keeps the menu open, so that several options can be selected. |
+| <kbd>Down arrow</kbd> / <kbd>Up arrow</kbd> | If the focus is placed on the button, it opens the menu and moves the focus to the first or the last option. If the menu is displayed, it moves the focus through the menu options. |
+| <kbd>Esc</kbd> | It closes the menu when it is open and moves the focus back to the button. |
+| <kbd>Tab</kbd> | If the focus is placed on any of the options within the displayed menu, it closes the menu and moves the focus to the next focusable element. |
+| <kbd>Home</kbd> | If the menu is displayed, it moves the focus to the first option. Supporting this key is strongly recommended for lists with more than five options. |
+| <kbd>End</kbd> | If the menu is displayed, it moves the focus to the last option. Supporting this key is strongly recommended for lists with more than five options. |
+
+#### Focus and highlight compared to Select
+
+MenuButton moves the focus into the menu. [Select](./select.md) keeps the focus on the
+Select and uses `aria-activedescendant` to point to the current option. Because of this,
+the two components show the current option in different ways:
+
+| | MenuButton | Select |
+| -- | -- | -- |
+| Menu opened with the keyboard | Moves the focus to the first option, or to the last option with <kbd>Up arrow</kbd>, and highlights it. | Highlights the selected option, if there is one. The focus stays on the Select. |
+| Menu opened with a click | Moves the focus to the selected option, or to the first option. Highlights only the selected option. | Highlights the selected option, if there is one. The focus stays on the Select. |
+| First <kbd>Down arrow</kbd> after the menu opened with a click | Moves the focus to the next option after the focused one. | Highlights the first option, or the option after the selected one. |
+
+The MenuButton highlights the option when the menu opens with the keyboard, because the focus
+is on that option and must be visible. Screen readers announce the focused option.

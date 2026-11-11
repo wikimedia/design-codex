@@ -74,5 +74,13 @@ describe( 'Button', () => {
 			await wrapper.get( 'button' ).trigger( 'keyup', { key: 'Enter' } );
 			expect( wrapper.element.classList ).not.toContain( 'cdx-button--is-active' );
 		} );
+
+		it( 'does not look active after blur without keyup', async () => {
+			const wrapper = shallowMount( CdxButton );
+			await wrapper.get( 'button' ).trigger( 'keydown', { key: 'Enter' } );
+			expect( wrapper.element.classList ).toContain( 'cdx-button--is-active' );
+			await wrapper.get( 'button' ).trigger( 'blur' );
+			expect( wrapper.element.classList ).not.toContain( 'cdx-button--is-active' );
+		} );
 	} );
 } );

@@ -35,10 +35,12 @@ exports[`MenuButton > matches the snapshot > Case 0 No selection: ({ menuItems: 
         
         
         <li
+          aria-checked="false"
           aria-disabled="false"
           class="cdx-menu-item cdx-menu-item--enabled"
           id="v-2-1"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -73,10 +75,12 @@ exports[`MenuButton > matches the snapshot > Case 0 No selection: ({ menuItems: 
         
         
         <li
+          aria-checked="false"
           aria-disabled="false"
           class="cdx-menu-item cdx-menu-item--enabled"
           id="v-2-2"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -111,10 +115,12 @@ exports[`MenuButton > matches the snapshot > Case 0 No selection: ({ menuItems: 
         
         
         <li
+          aria-checked="false"
           aria-disabled="false"
           class="cdx-menu-item cdx-menu-item--enabled"
           id="v-2-3"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -149,10 +155,12 @@ exports[`MenuButton > matches the snapshot > Case 0 No selection: ({ menuItems: 
         
         
         <li
+          aria-checked="false"
           aria-disabled="true"
           class="cdx-menu-item cdx-menu-item--disabled"
           id="v-2-4"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -229,11 +237,12 @@ exports[`MenuButton > matches the snapshot > Case 1 Menu item with label selecte
         
         
         <li
+          aria-checked="true"
           aria-disabled="false"
-          aria-selected="true"
           class="cdx-menu-item cdx-menu-item--selected cdx-menu-item--enabled"
           id="v-2-1"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -268,10 +277,12 @@ exports[`MenuButton > matches the snapshot > Case 1 Menu item with label selecte
         
         
         <li
+          aria-checked="false"
           aria-disabled="false"
           class="cdx-menu-item cdx-menu-item--enabled"
           id="v-2-2"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -306,10 +317,12 @@ exports[`MenuButton > matches the snapshot > Case 1 Menu item with label selecte
         
         
         <li
+          aria-checked="false"
           aria-disabled="false"
           class="cdx-menu-item cdx-menu-item--enabled"
           id="v-2-3"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -344,10 +357,12 @@ exports[`MenuButton > matches the snapshot > Case 1 Menu item with label selecte
         
         
         <li
+          aria-checked="false"
           aria-disabled="true"
           class="cdx-menu-item cdx-menu-item--disabled"
           id="v-2-4"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -424,10 +439,12 @@ exports[`MenuButton > matches the snapshot > Case 2 Menu item with no label sele
         
         
         <li
+          aria-checked="false"
           aria-disabled="false"
           class="cdx-menu-item cdx-menu-item--enabled"
           id="v-2-1"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -462,10 +479,12 @@ exports[`MenuButton > matches the snapshot > Case 2 Menu item with no label sele
         
         
         <li
+          aria-checked="false"
           aria-disabled="false"
           class="cdx-menu-item cdx-menu-item--enabled"
           id="v-2-2"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -500,11 +519,12 @@ exports[`MenuButton > matches the snapshot > Case 2 Menu item with no label sele
         
         
         <li
+          aria-checked="true"
           aria-disabled="false"
-          aria-selected="true"
           class="cdx-menu-item cdx-menu-item--selected cdx-menu-item--enabled"
           id="v-2-3"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -539,10 +559,12 @@ exports[`MenuButton > matches the snapshot > Case 2 Menu item with no label sele
         
         
         <li
+          aria-checked="false"
           aria-disabled="true"
           class="cdx-menu-item cdx-menu-item--disabled"
           id="v-2-4"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -620,10 +642,12 @@ exports[`MenuButton > matches the snapshot > Case 3 Disabled: ({ menuItems: [ { 
         
         
         <li
+          aria-checked="false"
           aria-disabled="false"
           class="cdx-menu-item cdx-menu-item--enabled"
           id="v-2-1"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -658,10 +682,12 @@ exports[`MenuButton > matches the snapshot > Case 3 Disabled: ({ menuItems: [ { 
         
         
         <li
+          aria-checked="false"
           aria-disabled="false"
           class="cdx-menu-item cdx-menu-item--enabled"
           id="v-2-2"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -696,10 +722,12 @@ exports[`MenuButton > matches the snapshot > Case 3 Disabled: ({ menuItems: [ { 
         
         
         <li
+          aria-checked="false"
           aria-disabled="false"
           class="cdx-menu-item cdx-menu-item--enabled"
           id="v-2-3"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -734,10 +762,12 @@ exports[`MenuButton > matches the snapshot > Case 3 Disabled: ({ menuItems: [ { 
         
         
         <li
+          aria-checked="false"
           aria-disabled="true"
           class="cdx-menu-item cdx-menu-item--disabled"
           id="v-2-4"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -814,10 +844,12 @@ exports[`MenuButton > matches the snapshot > Case 4 With footer: ({ menuItems: [
         
         
         <li
+          aria-checked="false"
           aria-disabled="false"
           class="cdx-menu-item cdx-menu-item--enabled"
           id="v-2-1"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -852,10 +884,12 @@ exports[`MenuButton > matches the snapshot > Case 4 With footer: ({ menuItems: [
         
         
         <li
+          aria-checked="false"
           aria-disabled="false"
           class="cdx-menu-item cdx-menu-item--enabled"
           id="v-2-2"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -890,10 +924,12 @@ exports[`MenuButton > matches the snapshot > Case 4 With footer: ({ menuItems: [
         
         
         <li
+          aria-checked="false"
           aria-disabled="false"
           class="cdx-menu-item cdx-menu-item--enabled"
           id="v-2-3"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -928,10 +964,12 @@ exports[`MenuButton > matches the snapshot > Case 4 With footer: ({ menuItems: [
         
         
         <li
+          aria-checked="false"
           aria-disabled="true"
           class="cdx-menu-item cdx-menu-item--disabled"
           id="v-2-4"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -966,10 +1004,12 @@ exports[`MenuButton > matches the snapshot > Case 4 With footer: ({ menuItems: [
         
         
         <li
+          aria-checked="false"
           aria-disabled="false"
           class="cdx-menu-item cdx-menu-item--enabled"
           id="v-2-5"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -1046,10 +1086,12 @@ exports[`MenuButton > matches the snapshot > Case 5 With primary progressive act
         
         
         <li
+          aria-checked="false"
           aria-disabled="false"
           class="cdx-menu-item cdx-menu-item--enabled"
           id="v-2-1"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -1084,10 +1126,12 @@ exports[`MenuButton > matches the snapshot > Case 5 With primary progressive act
         
         
         <li
+          aria-checked="false"
           aria-disabled="false"
           class="cdx-menu-item cdx-menu-item--enabled"
           id="v-2-2"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -1122,10 +1166,12 @@ exports[`MenuButton > matches the snapshot > Case 5 With primary progressive act
         
         
         <li
+          aria-checked="false"
           aria-disabled="false"
           class="cdx-menu-item cdx-menu-item--enabled"
           id="v-2-3"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -1160,10 +1206,12 @@ exports[`MenuButton > matches the snapshot > Case 5 With primary progressive act
         
         
         <li
+          aria-checked="false"
           aria-disabled="true"
           class="cdx-menu-item cdx-menu-item--disabled"
           id="v-2-4"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -1240,10 +1288,12 @@ exports[`MenuButton > matches the snapshot > Case 6 With normal destructive acti
         
         
         <li
+          aria-checked="false"
           aria-disabled="false"
           class="cdx-menu-item cdx-menu-item--enabled"
           id="v-2-1"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -1278,10 +1328,12 @@ exports[`MenuButton > matches the snapshot > Case 6 With normal destructive acti
         
         
         <li
+          aria-checked="false"
           aria-disabled="false"
           class="cdx-menu-item cdx-menu-item--enabled"
           id="v-2-2"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -1316,10 +1368,12 @@ exports[`MenuButton > matches the snapshot > Case 6 With normal destructive acti
         
         
         <li
+          aria-checked="false"
           aria-disabled="false"
           class="cdx-menu-item cdx-menu-item--enabled"
           id="v-2-3"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           
@@ -1354,10 +1408,12 @@ exports[`MenuButton > matches the snapshot > Case 6 With normal destructive acti
         
         
         <li
+          aria-checked="false"
           aria-disabled="true"
           class="cdx-menu-item cdx-menu-item--disabled"
           id="v-2-4"
-          role="option"
+          role="menuitemradio"
+          tabindex="-1"
         >
           <!-- @slot Custom menu item content. -->
           

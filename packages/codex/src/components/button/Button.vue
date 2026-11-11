@@ -5,6 +5,7 @@
 		:class="rootClasses"
 		@keydown.space.enter.prevent="onKeyDown"
 		@keyup.space.enter="onKeyUp"
+		@blur="onBlur"
 		@click="onClick"
 	>
 		<!-- @slot Button content -->
@@ -104,12 +105,19 @@ export default defineComponent( {
 			button.value?.click();
 		}
 
+		// The keyup does not reach the button when focus moves away during the keypress,
+		// for example into a menu.
+		function onBlur() {
+			setActive( false );
+		}
+
 		return {
 			button,
 			rootClasses,
 			onClick,
 			onKeyDown,
-			onKeyUp
+			onKeyUp,
+			onBlur
 		};
 	}
 } );

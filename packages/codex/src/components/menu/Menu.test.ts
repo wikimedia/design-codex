@@ -871,6 +871,20 @@ describe( 'Menu', () => {
 		} );
 	} );
 
+	describe( 'when the menu is multi-select', () => {
+		it( 'sets aria-multiselectable on a listbox', () => {
+			const wrapper = mount( CdxMenu, { props: multiselectProps } );
+			expect( wrapper.get( '.cdx-menu__listbox' ).attributes( 'aria-multiselectable' ) ).toBe( 'true' );
+		} );
+
+		it( 'does not set aria-multiselectable on a menu', () => {
+			const wrapper = mount( CdxMenu, { props: multiselectProps, attrs: { role: 'menu' } } );
+			const list = wrapper.get( '.cdx-menu__listbox' );
+			expect( list.attributes( 'role' ) ).toBe( 'menu' );
+			expect( list.attributes( 'aria-multiselectable' ) ).toBeUndefined();
+		} );
+	} );
+
 	describe( 'when the user presses Esc', () => {
 		it( 'closes the menu', async () => {
 			const wrapper = mount( CdxMenu, { props: defaultProps } );

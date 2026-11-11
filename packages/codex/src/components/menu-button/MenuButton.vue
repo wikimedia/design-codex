@@ -14,6 +14,7 @@
 			aria-haspopup="menu"
 			:aria-controls="menuId"
 			:aria-expanded="expanded"
+			:class="{ 'cdx-button--is-active': expanded }"
 			@click="onClick"
 			@blur="onBlur"
 			@keydown="onKeydown"
@@ -33,6 +34,8 @@
 				role="menu"
 				:aria-labelledby="buttonId"
 				:footer="footer"
+				@keydown="onMenuKeydown"
+				@focusout="onMenuFocusout"
 				@load-more="$emit( 'load-more' )"
 			>
 				<template #default="{ menuItem }">
@@ -53,10 +56,12 @@ import {
 	Ref,
 	ComponentPublicInstance,
 	defineComponent,
+	computed,
+	nextTick,
 	ref,
 	toRef,
-	useId,
-	watch
+	watch,
+	useId
 } from 'vue';
 
 import CdxButton from '../button/Button.vue';
@@ -70,6 +75,7 @@ import {
 	MenuGroupData,
 	MenuConfig,
 	MenuItemData,
+	MenuItemDataWithId,
 	MenuItemValue,
 	ButtonAction,
 	ButtonWeight
@@ -210,18 +216,85 @@ export default defineComponent( {
 		// Track whether a keyboard action was just handled to prevent click event
 		let keyboardActionHandled = false;
 
+		/**
+		 * Ignore the click that CdxButton sends on keyup of the Enter or Space key. Clear the
+		 * flag after keyup, so that the next mouse click is not ignored when no click comes.
+		 */
+		function suppressNextClick() {
+			keyboardActionHandled = true;
+			document.addEventListener( 'keyup', () => {
+				// Wait for a possible click after keyup.
+				setTimeout( () => {
+					keyboardActionHandled = false;
+				} );
+			}, { once: true, capture: true } );
+		}
+
+		function getButtonElement(): HTMLElement | undefined {
+			return button.value?.$el as HTMLElement | undefined;
+		}
+
+		function isInMenu( element: EventTarget | null ): boolean {
+			return !!element && !!menu.value?.getRootElement()?.contains( element as Node );
+		}
+
+		/**
+		 * Move focus to a menu item.
+		 *
+		 * When the menu opens for the first time, Floating UI keeps it at `visibility: hidden`
+		 * until it has a position. A hidden item cannot get focus. Thus try again in the next
+		 * animation frame.
+		 *
+		 * @param id ID of the menu item element
+		 */
+		function focusMenuItem( id: string ) {
+			const tryFocus = (): boolean => {
+				const itemElement = document.getElementById( id );
+				itemElement?.focus( { preventScroll: true } );
+				return !!itemElement && document.activeElement === itemElement;
+			};
+			if ( !tryFocus() ) {
+				requestAnimationFrame( () => {
+					if ( expanded.value ) {
+						tryFocus();
+					}
+				} );
+			}
+		}
+
+		/**
+		 * Open the menu and highlight the first or the last enabled item. The highlight moves
+		 * focus to that item, see the watcher below.
+		 *
+		 * @param position Which enabled item to highlight
+		 */
+		function openAndHighlight( position: 'first' | 'last' ) {
+			expanded.value = true;
+			// The Menu handles Home and End only after it gets the new `expanded` prop.
+			// eslint-disable-next-line @typescript-eslint/no-floating-promises
+			nextTick( () => {
+				const key = position === 'first' ? 'Home' : 'End';
+				menu.value?.delegateKeyNavigation( new KeyboardEvent( 'keydown', { key } ) );
+			} );
+		}
+
 		function onKeydown( e: KeyboardEvent ) {
 			if (
 				!menu.value ||
 				computedDisabled.value ||
-				props.menuItems.length === 0 ||
-				e.key === ' '
+				props.menuItems.length === 0
 			) {
 				return;
 			}
 
-			// Handle Enter key
-			if ( e.key === 'Enter' ) {
+			// Handle Enter and Space keys.
+			if ( e.key === 'Enter' || e.key === ' ' ) {
+				// A held Enter or Space key must not open the menu again after a selection.
+				if ( e.repeat ) {
+					e.preventDefault();
+					return;
+				}
+
 				// Check if a menu item is highlighted
 				const highlightedItem = menu.value.getHighlightedMenuItem();
 				const highlightedViaKeyboard = menu.value.getHighlightedViaKeyboard();
@@ -229,19 +302,85 @@ export default defineComponent( {
 				if ( expanded.value && highlightedItem && highlightedViaKeyboard ) {
 					// When a menu item is highlighted, delegate to menu to select it
 					menu.value.delegateKeyNavigation( e );
-				} else {
-					// When no menu item is highlighted, toggle the menu
+				} else if ( expanded.value ) {
 					e.preventDefault();
-					expanded.value = !expanded.value;
+					expanded.value = false;
+				} else {
+					e.preventDefault();
+					// Focus moves into the menu before keyup. If focus stays on the button,
+					// CdxButton clicks on keyup, which must not close the menu again.
+					suppressNextClick();
+					openAndHighlight( 'first' );
+					return;
 				}
 
-				// Prevent the click event from firing
-				keyboardActionHandled = true;
+				suppressNextClick();
+				return;
+			}
+
+			if ( !expanded.value && ( e.key === 'ArrowDown' || e.key === 'ArrowUp' ) ) {
+				e.preventDefault();
+				openAndHighlight( e.key === 'ArrowDown' ? 'first' : 'last' );
 				return;
 			}
 
 			// Delegate other keys to menu for navigation
 			menu.value.delegateKeyNavigation( e );
+		}
+
+		/**
+		 * Handle keys while focus is on a menu item.
+		 *
+		 * @param e
+		 */
+		function onMenuKeydown( e: KeyboardEvent ) {
+			if ( !menu.value ) {
+				return;
+			}
+
+			if ( e.key === 'Tab' ) {
+				// Close the menu without a selection. Move focus to the button before the
+				// default action, so that Tab continues from the button and not from the
+				// teleported menu.
+				expanded.value = false;
+				getButtonElement()?.focus();
+				return;
+			}
+
+			// A held Enter or Space key must not select an item more than once. Only a
+			// multi-select menu needs this: the Space key keeps it open with focus on the item.
+			// In a single-select menu, the first key press closes the menu and focus goes to
+			// the button.
+			if ( ( e.key === 'Enter' || e.key === ' ' ) && e.repeat ) {
+				e.preventDefault();
+				return;
+			}
+
+			// The mouse can move the highlight away from the focused item. Keys act on the
+			// focused item, so highlight it first.
+			const focusedItem = menu.value.getComputedMenuItems()
+				.find( ( item ) => item.id === ( e.target as Element ).id );
+			if (
+				focusedItem &&
+				!( menu.value.getHighlightedViaKeyboard() &&
+					menu.value.getHighlightedMenuItem()?.id === focusedItem.id )
+			) {
+				menu.value.handleMenuItemChange( 'highlightedViaKeyboard', focusedItem );
+			}
+
+			menu.value.delegateKeyNavigation( e, { characterNavigation: true } );
+
+			// A multi-select menu stays open after a selection, so that Space can check several
+			// items. Enter checks the item and closes the menu, as in the WAI-ARIA menu pattern.
+			if ( e.key === 'Enter' && Array.isArray( props.selected ) && focusedItem && !focusedItem.disabled ) {
+				expanded.value = false;
+			}
+
+			// When the Enter or Space key selects an item, focus goes back to the button before
+			// keyup. CdxButton then clicks on keyup, which must not open the menu again.
+			if ( ( e.key === 'Enter' || e.key === ' ' ) && !expanded.value ) {
+				suppressNextClick();
+			}
 		}
 
 		function onClick() {
@@ -252,17 +391,60 @@ export default defineComponent( {
 				keyboardActionHandled = false;
 				return;
 			}
-			expanded.value = !expanded.value;
+			if ( expanded.value ) {
+				expanded.value = false;
+				return;
+			}
+			// Assistive technology can send the same events as a mouse, for example VoiceOver
+			// in Chrome. Thus move focus into the menu on every click, so that screen readers
+			// announce the item. Do not highlight the item, because mouse users do not expect it.
+			// The Menu highlights the selected item when it opens. Focus that item, so that keys
+			// act on the visible highlight.
+			expanded.value = true;
+			// eslint-disable-next-line @typescript-eslint/no-floating-promises
+			nextTick( () => {
+				const targetItem: MenuItemDataWithId | undefined =
+					menu.value?.getHighlightedMenuItem() ??
+					menu.value?.getComputedMenuItems().find( ( item ) => !item.disabled );
+				if ( targetItem ) {
+					focusMenuItem( targetItem.id );
+				}
+			} );
 		}
 
-		function onBlur() {
-			expanded.value = false;
+		function onBlur( e: FocusEvent ) {
+			if ( !isInMenu( e.relatedTarget ) ) {
+				expanded.value = false;
+			}
 		}
+
+		function onMenuFocusout( e: FocusEvent ) {
+			if ( !isInMenu( e.relatedTarget ) && e.relatedTarget !== getButtonElement() ) {
+				expanded.value = false;
+			}
+		}
+
+		const highlightedViaKeyboardId = computed( (): string | undefined => {
+			const item = menu.value?.getHighlightedMenuItem();
+			return item && menu.value?.getHighlightedViaKeyboard() ? item.id : undefined;
+		} );
+
+		// Move focus to the item that the keyboard highlights, so that screen readers announce
+		// it. Use flush 'post', because the menu must be visible before it can get focus.
+		watch( highlightedViaKeyboardId, ( id ) => {
+			if ( id ) {
+				focusMenuItem( id );
+			}
+		}, { flush: 'post' } );
 
 		// Watch the ref instead of the Menu event, because this component
-		// also changes the state on click, blur and Enter.
+		// also changes the state on click, blur and keys. Return focus to the
+		// button when the menu closes with focus inside it.
 		watch( expanded, ( newVal ) => {
 			emit( 'update:expanded', newVal );
+			if ( !newVal && isInMenu( document.activeElement ) ) {
+				getButtonElement()?.focus();
+			}
 		} );
 
 		useFloatingMenu( button as Ref<ComponentPublicInstance>, menu, {
@@ -278,8 +460,10 @@ export default defineComponent( {
 			menuId,
 			modelWrapper,
 			onKeydown,
+			onMenuKeydown,
 			onClick,
 			onBlur,
+			onMenuFocusout,
 			button,
 			buttonId,
 			rootClasses,

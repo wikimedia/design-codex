@@ -16,7 +16,7 @@
 				:style="listBoxStyle"
 				:aria-live="showPending ? 'polite' : undefined"
 				:aria-relevant="showPending ? ariaRelevant : undefined"
-				:aria-multiselectable="isMultiselect ? true : undefined"
+				:aria-multiselectable="isMultiselect && $attrs.role !== 'menu' ? true : undefined"
 				v-bind="otherAttrs"
 				@mousedown.prevent
 			>
@@ -1054,6 +1054,28 @@ export default defineComponent( {
 		}
 
 		/**
+		 * Get the item bindings for role="menu".
+		 *
+		 * A parent like MenuButton sets role="menu" and moves focus to the items. The `menu`
+		 * role does not allow `option` children or `aria-selected`. Checkable menu items with
+		 * `aria-checked` keep the selection accessible. A `null` selection is an action menu,
+		 * so its items are not checkable.
+		 *
+		 * @param menuItem
+		 * @return {Object} Attribute bindings for a menu item
+		 */
+		function getMenuRoleBindings( menuItem: MenuItemDataWithId ) {
+			const checkable = isMultiselect.value || props.selected !== null;
+			return {
+				role: isMultiselect.value ? 'menuitemcheckbox' :
+					checkable ? 'menuitemradio' : 'menuitem',
+				tabindex: -1,
+				'aria-selected': undefined,
+				'aria-checked': checkable ? String( isItemSelected( menuItem.value ) ) : undefined
+			};
+		}
+
+		/**
 		 * Get template bindings for a menu item (bound with v-bind).
 		 *
 		 * Used to provide any relevant props and attributes to the MenuItem component.
@@ -1071,6 +1093,7 @@ export default defineComponent( {
 				hideDescriptionOverflow: props.hideDescriptionOverflow,
 				searchQuery: props.searchQuery,
 				multiselect: isMultiselect.value,
+				...( attrs.role === 'menu' ? getMenuRoleBindings( menuItem ) : {} ),
 				...menuItem
 			};
 		}

@@ -488,6 +488,20 @@ export default defineComponent( {
 		}
 	}
 
+	// The highlight shows the focused item when a parent moves focus into the menu.
+	// Use `:focus-visible`, so that a mouse click does not show the outline.
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+	&--highlighted:focus-visible {
+		outline: @outline-base--focus;
+	}
+
+	// Support: Firefox <= 84, Chrome <= 85, Edge <= 85, Safari <= 15.3.
+	@supports not selector( :focus-visible ) {
+		&--highlighted:focus {
+			outline: @outline-base--focus;
+		}
+	}
+
 	&--enabled {
 		// We need to set the color here, so it applies to all icons and text, regardless of whether
 		// the default slot is customized or not. Then, we need to specifically target the
