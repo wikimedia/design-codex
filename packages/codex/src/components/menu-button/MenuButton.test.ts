@@ -495,6 +495,48 @@ describe( 'MenuButton', () => {
 			await wrapper.findComponent( CdxButton ).trigger( 'blur', { relatedTarget: item } );
 			expect( isExpanded( wrapper ) ).toBe( true );
 		} );
+
+		describe( 'on a pointerdown', () => {
+			// jsdom does not move focus on a pointerdown, like Safari on a tap.
+			const pointerdown = ( target: Element ) => {
+				target.dispatchEvent( new MouseEvent( 'pointerdown', { bubbles: true } ) );
+				return flushPromises();
+			};
+
+			it( 'closes the menu when the target is outside the button and the menu', async () => {
+				const wrapper = mountMenuButton();
+				const outside = document.createElement( 'p' );
+				document.body.appendChild( outside );
+				await click( wrapper, 1 );
+				await pointerdown( outside );
+				expect( isExpanded( wrapper ) ).toBe( false );
+				expect( wrapper.emitted( 'update:expanded' ) ).toEqual( [ [ true ], [ false ] ] );
+				outside.remove();
+			} );
+
+			const insideTargets: [ string, ( wrapper: Wrapper ) => Element ][] = [
+				[ 'the button', ( wrapper ) => wrapper.get( 'button' ).element ],
+				[ 'a menu item', ( wrapper ) => getMenuItemElements( wrapper )[ 1 ] ],
+				[ 'the viewport scrollbar', () => document.documentElement ]
+			];
+
+			it.each( insideTargets )( 'keeps the menu open when the target is %s', async ( _, getTarget ) => {
+				const wrapper = mountMenuButton();
+				await click( wrapper, 1 );
+				await pointerdown( getTarget( wrapper ) );
+				expect( isExpanded( wrapper ) ).toBe( true );
+			} );
+
+			it( 'removes the listener when the menu closes', async () => {
+				const removeSpy = vi.spyOn( document, 'removeEventListener' );
+				const wrapper = mountMenuButton();
+				await click( wrapper, 1 );
+				await click( wrapper, 1 );
+				expect( isExpanded( wrapper ) ).toBe( false );
+				expect( removeSpy ).toHaveBeenCalledWith( 'pointerdown', expect.any( Function ), true );
+				removeSpy.mockRestore();
+			} );
+		} );
 	} );
 
 	describe( 'when the footer prop is provided with a custom template', () => {

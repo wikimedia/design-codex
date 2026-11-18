@@ -58,6 +58,7 @@ import {
 	defineComponent,
 	computed,
 	nextTick,
+	onUnmounted,
 	ref,
 	toRef,
 	watch,
@@ -424,6 +425,30 @@ export default defineComponent( {
 			}
 		}
 
+		/**
+		 * Close the menu on a press outside the button and the menu.
+		 *
+		 * Safari does not focus a button on a click or tap, and iOS Safari does not move focus
+		 * when the user taps text. The blur and focusout handlers then do not fire.
+		 *
+		 * @param e
+		 */
+		function onDocumentPointerdown( e: PointerEvent ) {
+			const target = e.target as Node;
+			if (
+				// The viewport's native scrollbar (T388302).
+				target !== document.documentElement &&
+				!getButtonElement()?.contains( target ) &&
+				!isInMenu( target )
+			) {
+				expanded.value = false;
+			}
+		}
+
+		function removeDocumentPointerdownListener() {
+			document.removeEventListener( 'pointerdown', onDocumentPointerdown, true );
+		}
+
 		const highlightedViaKeyboardId = computed( (): string | undefined => {
 			const item = menu.value?.getHighlightedMenuItem();
 			return item && menu.value?.getHighlightedViaKeyboard() ? item.id : undefined;
@@ -438,14 +463,22 @@ export default defineComponent( {
 		}, { flush: 'post' } );
 
 		// Watch the ref instead of the Menu event, because this component
-		// also changes the state on click, blur and keys. Return focus to the
-		// button when the menu closes with focus inside it.
+		// also changes the state on click, blur and keys. Listen for presses
+		// outside only while the menu is open. Return focus to the button when
+		// the menu closes with focus inside it.
 		watch( expanded, ( newVal ) => {
 			emit( 'update:expanded', newVal );
-			if ( !newVal && isInMenu( document.activeElement ) ) {
-				getButtonElement()?.focus();
+			if ( newVal ) {
+				document.addEventListener( 'pointerdown', onDocumentPointerdown, true );
+				return;
+			}
+			removeDocumentPointerdownListener();
+			if ( isInMenu( document.activeElement ) ) {
+				getButtonElement()?.focus( { preventScroll: true } );
 			}
 		} );
+
+		onUnmounted( removeDocumentPointerdownListener );
 
 		useFloatingMenu( button as Ref<ComponentPublicInstance>, menu, {
 			useAvailableWidth: true,
