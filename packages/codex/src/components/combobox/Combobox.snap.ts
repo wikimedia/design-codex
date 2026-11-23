@@ -938,6 +938,7 @@ exports[`Combobox > matches the snapshot > Case 4 With error status: ({ menuItem
       <input
         aria-controls="v-0"
         aria-expanded="false"
+        aria-invalid="true"
         autocomplete="off"
         class="cdx-text-input__input"
         role="combobox"

@@ -103,6 +103,7 @@ exports[`ChipInput > matches the snapshot > Case 3 With error: ({ inputChips: [ 
     />
     
     <input
+      aria-invalid="true"
       class="cdx-chip-input__input"
     />
   </div>

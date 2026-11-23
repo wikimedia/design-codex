@@ -38,6 +38,8 @@
 				:readonly="readonly"
 				:disabled="computedDisabled"
 				v-bind="otherAttrs"
+				:aria-describedby="computedAriaDescribedby"
+				:aria-invalid="computedAriaInvalid"
 				@blur="onInputBlur"
 				@focus="onInputFocus"
 				@keydown="onInputKeydown"
@@ -56,6 +58,8 @@
 				:readonly="readonly"
 				:disabled="computedDisabled"
 				v-bind="otherAttrs"
+				:aria-describedby="computedAriaDescribedby"
+				:aria-invalid="computedAriaInvalid"
 				@blur="onInputBlur"
 				@focus="onInputFocus"
 				@keydown="onInputKeydown"
@@ -209,7 +213,12 @@ export default defineComponent( {
 			}
 			return 'default';
 		} );
-		const { computedDisabled, computedStatus } = useFieldData( toRef( props, 'disabled' ), internalStatus );
+		const {
+			computedDisabled,
+			computedStatus,
+			computedAriaDescribedby,
+			computedAriaInvalid
+		} = useFieldData( toRef( props, 'disabled' ), internalStatus, undefined, attrs );
 		// Whether the input is focused.
 		const isFocused = ref( false );
 
@@ -449,6 +458,8 @@ export default defineComponent( {
 			rootClasses,
 			rootStyle,
 			otherAttrs,
+			computedAriaDescribedby,
+			computedAriaInvalid,
 			assignChipTemplateRef,
 			handleChipClick,
 			handleChipRemove,

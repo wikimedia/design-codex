@@ -2,6 +2,7 @@
 
 exports[`Field > matches the snapshot > as a fieldset with a Checkbox control > Case 0 Basic field: ({ isFieldset: true }) => HTML 1`] = `
 <fieldset
+  aria-describedby="v-3 v-4"
   class="cdx-field cdx-field--is-fieldset"
 >
   
@@ -49,7 +50,7 @@ exports[`Field > matches the snapshot > as a fieldset with a Checkbox control > 
       >
         <input
           class="cdx-checkbox__input"
-          id="v-3"
+          id="v-5"
           type="checkbox"
           value="false"
         />
@@ -66,7 +67,7 @@ exports[`Field > matches the snapshot > as a fieldset with a Checkbox control > 
         >
           <label
             class="cdx-label__label"
-            for="v-3"
+            for="v-5"
           >
             <!--v-if-->
             <span
@@ -98,6 +99,7 @@ exports[`Field > matches the snapshot > as a fieldset with a Checkbox control > 
 
 exports[`Field > matches the snapshot > as a fieldset with a Checkbox control > Case 1 Disabled: ({ isFieldset: true, disabled: true }) => HTML 1`] = `
 <fieldset
+  aria-describedby="v-3 v-4"
   class="cdx-field cdx-field--disabled cdx-field--is-fieldset"
   disabled=""
 >
@@ -147,7 +149,7 @@ exports[`Field > matches the snapshot > as a fieldset with a Checkbox control > 
         <input
           class="cdx-checkbox__input"
           disabled=""
-          id="v-3"
+          id="v-5"
           type="checkbox"
           value="false"
         />
@@ -164,7 +166,7 @@ exports[`Field > matches the snapshot > as a fieldset with a Checkbox control > 
         >
           <label
             class="cdx-label__label"
-            for="v-3"
+            for="v-5"
           >
             <!--v-if-->
             <span
@@ -205,7 +207,7 @@ exports[`Field > matches the snapshot > with a Select control > Case 0 Basic fie
   >
     <label
       class="cdx-label__label"
-      for="v-2"
+      for="v-1"
       id="v-0"
     >
       <!--v-if-->
@@ -236,10 +238,11 @@ exports[`Field > matches the snapshot > with a Select control > Case 0 Basic fie
       class="cdx-select-vue cdx-select-vue--enabled cdx-select-vue--no-selections cdx-select-vue--status-default"
     >
       <div
-        aria-controls="v-3"
+        aria-controls="v-5"
+        aria-describedby="v-2 v-3 v-4"
         aria-expanded="false"
         class="cdx-select-vue__handle"
-        id="v-2"
+        id="v-1"
         role="combobox"
         tabindex="0"
       >
@@ -280,7 +283,7 @@ exports[`Field > matches the snapshot > with a Select control > Case 0 Basic fie
       >
         <ul
           class="cdx-menu__listbox"
-          id="v-3"
+          id="v-5"
           role="listbox"
           tabindex="-1"
         >
@@ -291,7 +294,7 @@ exports[`Field > matches the snapshot > with a Select control > Case 0 Basic fie
           <li
             aria-disabled="false"
             class="cdx-menu-item cdx-menu-item--enabled"
-            id="v-5-1"
+            id="v-7-1"
             role="option"
           >
             <!-- @slot Custom menu item content. -->
@@ -351,7 +354,7 @@ exports[`Field > matches the snapshot > with a Select control > Case 1 Disabled:
   >
     <label
       class="cdx-label__label"
-      for="v-2"
+      for="v-1"
       id="v-0"
     >
       <!--v-if-->
@@ -382,10 +385,11 @@ exports[`Field > matches the snapshot > with a Select control > Case 1 Disabled:
       class="cdx-select-vue cdx-select-vue--disabled cdx-select-vue--no-selections cdx-select-vue--status-default"
     >
       <div
-        aria-controls="v-3"
+        aria-controls="v-5"
+        aria-describedby="v-2 v-3 v-4"
         aria-expanded="false"
         class="cdx-select-vue__handle"
-        id="v-2"
+        id="v-1"
         role="combobox"
         tabindex="0"
       >
@@ -426,7 +430,7 @@ exports[`Field > matches the snapshot > with a Select control > Case 1 Disabled:
       >
         <ul
           class="cdx-menu__listbox"
-          id="v-3"
+          id="v-5"
           role="listbox"
           tabindex="-1"
         >
@@ -437,7 +441,7 @@ exports[`Field > matches the snapshot > with a Select control > Case 1 Disabled:
           <li
             aria-disabled="false"
             class="cdx-menu-item cdx-menu-item--enabled"
-            id="v-5-1"
+            id="v-7-1"
             role="option"
           >
             <!-- @slot Custom menu item content. -->
@@ -496,7 +500,7 @@ exports[`Field > matches the snapshot > with a Select control > Case 2 Error sta
   >
     <label
       class="cdx-label__label"
-      for="v-2"
+      for="v-1"
       id="v-0"
     >
       <!--v-if-->
@@ -527,10 +531,12 @@ exports[`Field > matches the snapshot > with a Select control > Case 2 Error sta
       class="cdx-select-vue cdx-select-vue--enabled cdx-select-vue--no-selections cdx-select-vue--status-error"
     >
       <div
-        aria-controls="v-3"
+        aria-controls="v-5"
+        aria-describedby="v-2 v-3 v-4"
         aria-expanded="false"
+        aria-invalid="true"
         class="cdx-select-vue__handle"
-        id="v-2"
+        id="v-1"
         role="combobox"
         tabindex="0"
       >
@@ -571,7 +577,7 @@ exports[`Field > matches the snapshot > with a Select control > Case 2 Error sta
       >
         <ul
           class="cdx-menu__listbox"
-          id="v-3"
+          id="v-5"
           role="listbox"
           tabindex="-1"
         >
@@ -582,7 +588,7 @@ exports[`Field > matches the snapshot > with a Select control > Case 2 Error sta
           <li
             aria-disabled="false"
             class="cdx-menu-item cdx-menu-item--enabled"
-            id="v-5-1"
+            id="v-7-1"
             role="option"
           >
             <!-- @slot Custom menu item content. -->
@@ -628,6 +634,7 @@ exports[`Field > matches the snapshot > with a Select control > Case 2 Error sta
   <!--v-if-->
   <div
     class="cdx-field__validation-message"
+    id="v-4"
   >
     <transition-stub
       appear="false"
@@ -689,7 +696,7 @@ exports[`Field > matches the snapshot > with a Select control > Case 3 With desc
   >
     <label
       class="cdx-label__label"
-      for="v-2"
+      for="v-1"
       id="v-0"
     >
       <!--v-if-->
@@ -709,7 +716,7 @@ exports[`Field > matches the snapshot > with a Select control > Case 3 With desc
     <!-- Include an ID attribute that will be used on the input for aria-describedby. -->
     <span
       class="cdx-label__description"
-      id="v-1"
+      id="v-2"
     >
       <!-- @slot Short description text. -->
       
@@ -731,11 +738,11 @@ exports[`Field > matches the snapshot > with a Select control > Case 3 With desc
       class="cdx-select-vue cdx-select-vue--enabled cdx-select-vue--no-selections cdx-select-vue--status-default"
     >
       <div
-        aria-controls="v-3"
-        aria-describedby="v-1"
+        aria-controls="v-5"
+        aria-describedby="v-2 v-3 v-4"
         aria-expanded="false"
         class="cdx-select-vue__handle"
-        id="v-2"
+        id="v-1"
         role="combobox"
         tabindex="0"
       >
@@ -776,7 +783,7 @@ exports[`Field > matches the snapshot > with a Select control > Case 3 With desc
       >
         <ul
           class="cdx-menu__listbox"
-          id="v-3"
+          id="v-5"
           role="listbox"
           tabindex="-1"
         >
@@ -787,7 +794,7 @@ exports[`Field > matches the snapshot > with a Select control > Case 3 With desc
           <li
             aria-disabled="false"
             class="cdx-menu-item cdx-menu-item--enabled"
-            id="v-5-1"
+            id="v-7-1"
             role="option"
           >
             <!-- @slot Custom menu item content. -->
@@ -846,7 +853,7 @@ exports[`Field > matches the snapshot > with a TextInput control > Case 0 Basic 
   >
     <label
       class="cdx-label__label"
-      for="v-2"
+      for="v-1"
       id="v-0"
     >
       <!--v-if-->
@@ -877,8 +884,9 @@ exports[`Field > matches the snapshot > with a TextInput control > Case 0 Basic 
     >
       <!-- size="1" is to prevent the browser from setting an implicit min-width -->
       <input
+        aria-describedby="v-2 v-3 v-4"
         class="cdx-text-input__input"
-        id="v-2"
+        id="v-1"
         size="1"
         type="text"
       />
@@ -904,7 +912,7 @@ exports[`Field > matches the snapshot > with a TextInput control > Case 1 With l
   >
     <label
       class="cdx-label__label"
-      for="v-2"
+      for="v-1"
       id="v-0"
     >
       <span
@@ -958,8 +966,9 @@ exports[`Field > matches the snapshot > with a TextInput control > Case 1 With l
     >
       <!-- size="1" is to prevent the browser from setting an implicit min-width -->
       <input
+        aria-describedby="v-2 v-3 v-4"
         class="cdx-text-input__input"
-        id="v-2"
+        id="v-1"
         size="1"
         type="text"
       />
@@ -985,7 +994,7 @@ exports[`Field > matches the snapshot > with a TextInput control > Case 2 With o
   >
     <label
       class="cdx-label__label"
-      for="v-2"
+      for="v-1"
       id="v-0"
     >
       <!--v-if-->
@@ -1024,8 +1033,9 @@ exports[`Field > matches the snapshot > with a TextInput control > Case 2 With o
     >
       <!-- size="1" is to prevent the browser from setting an implicit min-width -->
       <input
+        aria-describedby="v-2 v-3 v-4"
         class="cdx-text-input__input"
-        id="v-2"
+        id="v-1"
         size="1"
         type="text"
       />
@@ -1051,7 +1061,7 @@ exports[`Field > matches the snapshot > with a TextInput control > Case 3 With o
   >
     <label
       class="cdx-label__label"
-      for="v-2"
+      for="v-1"
       id="v-0"
     >
       <!--v-if-->
@@ -1090,8 +1100,9 @@ exports[`Field > matches the snapshot > with a TextInput control > Case 3 With o
     >
       <!-- size="1" is to prevent the browser from setting an implicit min-width -->
       <input
+        aria-describedby="v-2 v-3 v-4"
         class="cdx-text-input__input"
-        id="v-2"
+        id="v-1"
         size="1"
         type="text"
       />
@@ -1117,7 +1128,7 @@ exports[`Field > matches the snapshot > with a TextInput control > Case 4 With v
   >
     <label
       class="cdx-label__label"
-      for="v-2"
+      for="v-1"
       id="v-0"
     >
       <!--v-if-->
@@ -1148,8 +1159,9 @@ exports[`Field > matches the snapshot > with a TextInput control > Case 4 With v
     >
       <!-- size="1" is to prevent the browser from setting an implicit min-width -->
       <input
+        aria-describedby="v-2 v-3 v-4"
         class="cdx-text-input__input"
-        id="v-2"
+        id="v-1"
         size="1"
         type="text"
       />
@@ -1176,7 +1188,7 @@ exports[`Field > matches the snapshot > with a TextInput control > Case 5 Disabl
   >
     <label
       class="cdx-label__label"
-      for="v-2"
+      for="v-1"
       id="v-0"
     >
       <!--v-if-->
@@ -1207,9 +1219,10 @@ exports[`Field > matches the snapshot > with a TextInput control > Case 5 Disabl
     >
       <!-- size="1" is to prevent the browser from setting an implicit min-width -->
       <input
+        aria-describedby="v-2 v-3 v-4"
         class="cdx-text-input__input"
         disabled=""
-        id="v-2"
+        id="v-1"
         size="1"
         type="text"
       />
@@ -1235,7 +1248,7 @@ exports[`Field > matches the snapshot > with a TextInput control > Case 6 Error 
   >
     <label
       class="cdx-label__label"
-      for="v-2"
+      for="v-1"
       id="v-0"
     >
       <!--v-if-->
@@ -1266,8 +1279,10 @@ exports[`Field > matches the snapshot > with a TextInput control > Case 6 Error 
     >
       <!-- size="1" is to prevent the browser from setting an implicit min-width -->
       <input
+        aria-describedby="v-2 v-3 v-4"
+        aria-invalid="true"
         class="cdx-text-input__input"
-        id="v-2"
+        id="v-1"
         size="1"
         type="text"
       />
@@ -1280,6 +1295,7 @@ exports[`Field > matches the snapshot > with a TextInput control > Case 6 Error 
   <!--v-if-->
   <div
     class="cdx-field__validation-message"
+    id="v-4"
   >
     <transition-stub
       appear="false"
@@ -1341,7 +1357,7 @@ exports[`Field > matches the snapshot > with a TextInput control > Case 7 With d
   >
     <label
       class="cdx-label__label"
-      for="v-2"
+      for="v-1"
       id="v-0"
     >
       <!--v-if-->
@@ -1361,7 +1377,7 @@ exports[`Field > matches the snapshot > with a TextInput control > Case 7 With d
     <!-- Include an ID attribute that will be used on the input for aria-describedby. -->
     <span
       class="cdx-label__description"
-      id="v-1"
+      id="v-2"
     >
       <!-- @slot Short description text. -->
       
@@ -1383,9 +1399,9 @@ exports[`Field > matches the snapshot > with a TextInput control > Case 7 With d
     >
       <!-- size="1" is to prevent the browser from setting an implicit min-width -->
       <input
-        aria-describedby="v-1"
+        aria-describedby="v-2 v-3 v-4"
         class="cdx-text-input__input"
-        id="v-2"
+        id="v-1"
         size="1"
         type="text"
       />
@@ -1411,7 +1427,7 @@ exports[`Field > matches the snapshot > with a TextInput control > Case 8 With h
   >
     <label
       class="cdx-label__label"
-      for="v-2"
+      for="v-1"
       id="v-0"
     >
       <!--v-if-->
@@ -1442,8 +1458,9 @@ exports[`Field > matches the snapshot > with a TextInput control > Case 8 With h
     >
       <!-- size="1" is to prevent the browser from setting an implicit min-width -->
       <input
+        aria-describedby="v-2 v-3 v-4"
         class="cdx-text-input__input"
-        id="v-2"
+        id="v-1"
         size="1"
         type="text"
       />
@@ -1469,7 +1486,7 @@ exports[`Field > matches the snapshot > with a Textarea control > Case 0 Basic f
   >
     <label
       class="cdx-label__label"
-      for="v-2"
+      for="v-1"
       id="v-0"
     >
       <!--v-if-->
@@ -1499,8 +1516,9 @@ exports[`Field > matches the snapshot > with a Textarea control > Case 0 Basic f
       class="cdx-text-area cdx-text-area--status-default"
     >
       <textarea
+        aria-describedby="v-2 v-3 v-4"
         class="cdx-text-area__textarea"
-        id="v-2"
+        id="v-1"
       />
       <!--v-if-->
       <!--v-if-->
@@ -1524,7 +1542,7 @@ exports[`Field > matches the snapshot > with a Textarea control > Case 1 Disable
   >
     <label
       class="cdx-label__label"
-      for="v-2"
+      for="v-1"
       id="v-0"
     >
       <!--v-if-->
@@ -1554,9 +1572,10 @@ exports[`Field > matches the snapshot > with a Textarea control > Case 1 Disable
       class="cdx-text-area cdx-text-area--status-default"
     >
       <textarea
+        aria-describedby="v-2 v-3 v-4"
         class="cdx-text-area__textarea"
         disabled=""
-        id="v-2"
+        id="v-1"
       />
       <!--v-if-->
       <!--v-if-->
@@ -1579,7 +1598,7 @@ exports[`Field > matches the snapshot > with a Textarea control > Case 2 Error s
   >
     <label
       class="cdx-label__label"
-      for="v-2"
+      for="v-1"
       id="v-0"
     >
       <!--v-if-->
@@ -1609,8 +1628,10 @@ exports[`Field > matches the snapshot > with a Textarea control > Case 2 Error s
       class="cdx-text-area cdx-text-area--status-error"
     >
       <textarea
+        aria-describedby="v-2 v-3 v-4"
+        aria-invalid="true"
         class="cdx-text-area__textarea"
-        id="v-2"
+        id="v-1"
       />
       <!--v-if-->
       <!--v-if-->
@@ -1620,6 +1641,7 @@ exports[`Field > matches the snapshot > with a Textarea control > Case 2 Error s
   <!--v-if-->
   <div
     class="cdx-field__validation-message"
+    id="v-4"
   >
     <transition-stub
       appear="false"
@@ -1681,7 +1703,7 @@ exports[`Field > matches the snapshot > with a Textarea control > Case 3 With de
   >
     <label
       class="cdx-label__label"
-      for="v-2"
+      for="v-1"
       id="v-0"
     >
       <!--v-if-->
@@ -1701,7 +1723,7 @@ exports[`Field > matches the snapshot > with a Textarea control > Case 3 With de
     <!-- Include an ID attribute that will be used on the input for aria-describedby. -->
     <span
       class="cdx-label__description"
-      id="v-1"
+      id="v-2"
     >
       <!-- @slot Short description text. -->
       
@@ -1722,9 +1744,9 @@ exports[`Field > matches the snapshot > with a Textarea control > Case 3 With de
       class="cdx-text-area cdx-text-area--status-default"
     >
       <textarea
-        aria-describedby="v-1"
+        aria-describedby="v-2 v-3 v-4"
         class="cdx-text-area__textarea"
-        id="v-2"
+        id="v-1"
       />
       <!--v-if-->
       <!--v-if-->

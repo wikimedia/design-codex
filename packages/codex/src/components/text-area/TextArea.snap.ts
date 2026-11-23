@@ -58,6 +58,7 @@ exports[`TextArea > matches the snapshot > Case 4 with error status: ({ status: 
   class="cdx-text-area cdx-text-area--status-error"
 >
   <textarea
+    aria-invalid="true"
     class="cdx-text-area__textarea"
     placeholder="Start typing..."
   />

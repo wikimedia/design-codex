@@ -217,6 +217,75 @@ describe( 'Field', () => {
 		} );
 	} );
 
+	describe( 'ARIA attributes on the input', () => {
+		const messages = { error: 'Error message' };
+
+		it.each( [
+			[ CdxTextInput, 'input' ],
+			[ CdxTextArea, 'textarea' ],
+			[ CdxSelect, '.cdx-select-vue__handle' ]
+		] )( 'sets aria-invalid on %#: %s only when the status is error', async ( component, selector ) => {
+			const wrapper = mount( CdxField, {
+				props: { status: 'default', messages },
+				slots: { default: h( component, { menuItems: [] } ), label: 'Label' }
+			} );
+			expect( wrapper.find( selector ).attributes( 'aria-invalid' ) ).toBeUndefined();
+
+			await wrapper.setProps( { status: 'error' } );
+			expect( wrapper.find( selector ).attributes( 'aria-invalid' ) ).toBe( 'true' );
+
+			await wrapper.setProps( { status: 'warning' } );
+			expect( wrapper.find( selector ).attributes( 'aria-invalid' ) ).toBeUndefined();
+		} );
+
+		it( 'references the description, help text, and validation message', () => {
+			const wrapper = mount( CdxField, {
+				props: { status: 'error', messages },
+				slots: {
+					default: h( CdxTextInput, { modelValue: '' } ),
+					label: 'Label',
+					description: 'Description text',
+					'help-text': 'Help text'
+				}
+			} );
+			const ids = wrapper.find( 'input' ).attributes( 'aria-describedby' )?.split( ' ' ) ?? [];
+			const texts = ids.map( ( id ) => wrapper.find( `#${ id }` ).text() );
+			expect( texts ).toEqual( [ 'Description text', 'Help text', 'Error message' ] );
+		} );
+
+		it( 'keeps an aria-describedby attribute set on the input', () => {
+			const wrapper = mount( CdxField, {
+				props: { status: 'error', messages },
+				slots: {
+					default: h( CdxTextInput, { modelValue: '', 'aria-describedby': 'my-hint' } ),
+					label: 'Label'
+				}
+			} );
+			const ids = wrapper.find( 'input' ).attributes( 'aria-describedby' )?.split( ' ' );
+			const messageId = wrapper.find( '.cdx-field__validation-message' ).attributes( 'id' );
+			expect( ids?.[ 0 ] ).toBe( 'my-hint' );
+			expect( ids ).toContain( messageId );
+		} );
+
+		it( 'references the help text and validation message on the fieldset, not the inputs', () => {
+			const wrapper = mount( CdxField, {
+				props: { isFieldset: true, status: 'error', messages },
+				slots: {
+					default: [
+						h( CdxCheckbox, { modelValue: [], inputValue: 'a' } ),
+						h( CdxTextInput, { modelValue: '' } )
+					],
+					label: 'Label',
+					'help-text': 'Help text'
+				}
+			} );
+			const ids = wrapper.find( 'fieldset' ).attributes( 'aria-describedby' )?.split( ' ' ) ?? [];
+			const texts = ids.map( ( id ) => wrapper.find( `#${ id }` ).text() );
+			expect( texts ).toEqual( [ 'Help text', 'Error message' ] );
+			expect( wrapper.find( '.cdx-text-input__input' ).attributes( 'aria-describedby' ) ).toBeUndefined();
+		} );
+	} );
+
 	describe( 'Field component status messages', () => {
 		// Warning status message.
 		it( 'renders warning slot content when provided', () => {

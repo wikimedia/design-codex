@@ -1984,6 +1984,7 @@ exports[`Select > matches the snapshot > Case 7 With error status: ({ menuItems:
   <div
     aria-controls="v-0"
     aria-expanded="false"
+    aria-invalid="true"
     class="cdx-select-vue__handle"
     id="v-1"
     role="combobox"

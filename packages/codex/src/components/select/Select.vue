@@ -6,7 +6,7 @@
 		:aria-disabled="computedDisabled"
 	>
 		<div
-			:id="computedHandleId"
+			:id="computedInputId"
 			ref="handle"
 			class="cdx-select-vue__handle"
 			v-bind="otherAttrsMinusId"
@@ -15,7 +15,8 @@
 			:aria-controls="menuId"
 			:aria-activedescendant="highlightedId"
 			:aria-expanded="expanded"
-			:aria-describedby="descriptionId"
+			:aria-describedby="computedAriaDescribedby"
+			:aria-invalid="computedAriaInvalid"
 			@click="onClick"
 			@blur="onBlur"
 			@keydown="onKeydown"
@@ -76,7 +77,6 @@ import {
 	computed,
 	ref,
 	toRef,
-	inject,
 	useId
 } from 'vue';
 import { Icon, cdxIconExpand } from '@wikimedia/codex-icons';
@@ -90,7 +90,7 @@ import useSplitAttributes from '../../composables/useSplitAttributes';
 import useFloatingMenu from '../../composables/useFloatingMenu';
 
 import { MenuItemData, MenuGroupData, MenuConfig, ValidationStatusType } from '../../types';
-import { ValidationStatusTypes, FieldDescriptionIdKey } from '../../constants';
+import { ValidationStatusTypes } from '../../constants';
 import { makeStringTypeValidator } from '../../utils/stringTypeValidator';
 const statusValidator = makeStringTypeValidator( ValidationStatusTypes );
 
@@ -204,7 +204,6 @@ export default defineComponent( {
 		// Set up basic reactive values and template refs.
 		const handle = ref<HTMLDivElement>();
 		const menu = ref<InstanceType<typeof CdxMenu>>();
-		const descriptionId = inject( FieldDescriptionIdKey, undefined );
 		const menuId = useId();
 		const expanded = ref( false );
 
@@ -213,11 +212,14 @@ export default defineComponent( {
 		const {
 			computedDisabled,
 			computedStatus,
-			computedInputId: computedHandleId
+			computedInputId,
+			computedAriaDescribedby,
+			computedAriaInvalid
 		} = useFieldData(
 			toRef( props, 'disabled' ),
 			toRef( props, 'status' ),
-			handleId
+			handleId,
+			attrs
 		);
 
 		// The value of the component's current selection is tracked in the parent as a v-model
@@ -298,8 +300,9 @@ export default defineComponent( {
 		return {
 			handle,
 			menu,
-			computedHandleId,
-			descriptionId,
+			computedInputId,
+			computedAriaDescribedby,
+			computedAriaInvalid,
 			menuId,
 			modelWrapper,
 			selectedMenuItem,

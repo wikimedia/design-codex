@@ -11,7 +11,8 @@
 			v-model="wrappedModel"
 			:class="textareaClasses"
 			class="cdx-text-area__textarea"
-			:aria-describedby="descriptionId"
+			:aria-describedby="computedAriaDescribedby"
+			:aria-invalid="computedAriaInvalid"
 			:disabled="computedDisabled"
 			@input="onInput"
 			@change="onChange"
@@ -38,8 +39,7 @@ import {
 	computed,
 	ref,
 	toRef,
-	PropType,
-	inject
+	PropType
 } from 'vue';
 import CdxIcon from '../icon/Icon.vue';
 import { Icon } from '@wikimedia/codex-icons';
@@ -47,7 +47,7 @@ import useSplitAttributes from '../../composables/useSplitAttributes';
 import useModelWrapper from '../../composables/useModelWrapper';
 import useFieldData from '../../composables/useFieldData';
 import { ValidationStatusType } from '../../types';
-import { ValidationStatusTypes, FieldDescriptionIdKey } from '../../constants';
+import { ValidationStatusTypes } from '../../constants';
 import { makeStringTypeValidator } from '../../utils/stringTypeValidator';
 
 const statusValidator = makeStringTypeValidator( ValidationStatusTypes );
@@ -178,13 +178,15 @@ export default defineComponent( {
 		const {
 			computedDisabled,
 			computedStatus,
-			computedInputId
+			computedInputId,
+			computedAriaDescribedby,
+			computedAriaInvalid
 		} = useFieldData(
 			toRef( props, 'disabled' ),
 			toRef( props, 'status' ),
-			idAttribute
+			idAttribute,
+			attrs
 		);
-		const descriptionId = inject( FieldDescriptionIdKey, undefined );
 
 		const textareaClasses = computed( () => ( {
 			'cdx-text-area__textarea--has-value': !!wrappedModel.value,
@@ -263,7 +265,8 @@ export default defineComponent( {
 			wrappedModel,
 			computedDisabled,
 			computedInputId,
-			descriptionId,
+			computedAriaDescribedby,
+			computedAriaInvalid,
 			textareaClasses,
 			otherAttrsMinusId,
 			onInput,

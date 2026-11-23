@@ -442,6 +442,7 @@ exports[`TextInput > matches the snapshot > Case 20 With error status: ({ status
 >
   <!-- size="1" is to prevent the browser from setting an implicit min-width -->
   <input
+    aria-invalid="true"
     class="cdx-text-input__input"
     size="1"
     type="text"

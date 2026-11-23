@@ -13,7 +13,8 @@
 			:class="inputClasses"
 			v-bind="otherAttrsMinusId"
 			:type="inputType"
-			:aria-describedby="descriptionId"
+			:aria-describedby="computedAriaDescribedby"
+			:aria-invalid="computedAriaInvalid"
 			:disabled="computedDisabled"
 			size="1"
 			@input="onInput"
@@ -47,10 +48,10 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, PropType, toRef, computed, inject, ref } from 'vue';
+import { defineComponent, PropType, toRef, computed, ref } from 'vue';
 import { Icon, cdxIconClear } from '@wikimedia/codex-icons';
 import CdxIcon from '../icon/Icon.vue';
-import { TextInputTypes, ValidationStatusTypes, FieldDescriptionIdKey } from '../../constants';
+import { TextInputTypes, ValidationStatusTypes } from '../../constants';
 import { TextInputType, ValidationStatusType } from '../../types';
 import { makeStringTypeValidator } from '../../utils/stringTypeValidator';
 import useModelWrapper from '../../composables/useModelWrapper';
@@ -224,13 +225,15 @@ export default defineComponent( {
 		const {
 			computedDisabled,
 			computedStatus,
-			computedInputId
+			computedInputId,
+			computedAriaDescribedby,
+			computedAriaInvalid
 		} = useFieldData(
 			toRef( props, 'disabled' ),
 			toRef( props, 'status' ),
-			idAttribute
+			idAttribute,
+			attrs
 		);
-		const descriptionId = inject( FieldDescriptionIdKey, undefined );
 
 		// Take the modelValue provided by the parent component via v-model and
 		// generate a wrapped model that we can use for the `<input>` element in
@@ -332,7 +335,8 @@ export default defineComponent( {
 
 		return {
 			computedInputId,
-			descriptionId,
+			computedAriaDescribedby,
+			computedAriaInvalid,
 			wrappedModel,
 			isClearable,
 			rootClasses,

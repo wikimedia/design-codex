@@ -742,6 +742,7 @@ exports[`MultiselectLookup > matches the snapshot > Case 5 With error: ({ inputC
         aria-autocomplete="list"
         aria-controls="v-0"
         aria-expanded="false"
+        aria-invalid="true"
         autocomplete="off"
         class="cdx-chip-input__input"
         role="combobox"

@@ -5,6 +5,7 @@
 		:class="rootClasses"
 		:aria-disabled="!isFieldset && computedDisabled ? true : undefined"
 		:disabled="isFieldset && computedDisabled ? true : undefined"
+		:aria-describedby="fieldsetDescribedby"
 	>
 		<cdx-label
 			:id="labelId"
@@ -32,15 +33,18 @@
 			<slot />
 		</div>
 
-		<div v-if="$slots['help-text']" class="cdx-field__help-text">
+		<div
+			v-if="$slots['help-text']"
+			:id="helpTextId"
+			class="cdx-field__help-text">
 			<!-- @slot Further explanation of how to use this field. -->
 			<slot name="help-text" />
 		</div>
 
 		<div
 			v-if="!computedDisabled && validationMessage || $slots[ validationMessageType ]"
-			class="cdx-field__validation-message"
-		>
+			:id="validationMessageId"
+			class="cdx-field__validation-message">
 			<cdx-message :type="validationMessageType" :inline="true">
 				<!-- @slot Warning message content for messages containing HTML markup. -->
 				<slot v-if="status === 'warning' && $slots.warning" name="warning" />
@@ -65,7 +69,15 @@ import { Icon } from '@wikimedia/codex-icons';
 import CdxLabel from '../label/Label.vue';
 import CdxMessage from '../message/Message.vue';
 
-import { ValidationStatusTypes, DisabledKey, FieldInputIdKey, FieldDescriptionIdKey, FieldStatusKey } from '../../constants';
+import {
+	ValidationStatusTypes,
+	DisabledKey,
+	FieldInputIdKey,
+	FieldDescriptionIdKey,
+	FieldHelpTextIdKey,
+	FieldValidationMessageIdKey,
+	FieldStatusKey
+} from '../../constants';
 import { ValidationStatusType, ValidationMessages } from '../../types';
 import { makeStringTypeValidator } from '../../utils/stringTypeValidator';
 import useComputedDisabled from '../../composables/useComputedDisabled';
@@ -161,7 +173,7 @@ Refer to https://doc.wikimedia.org/codex/latest/components/demos/field.html#prop
 			default: () => ( {} )
 		}
 	},
-	setup( props, { slots } ) {
+	setup( props ) {
 		const { disabled, status, isFieldset } = toRefs( props );
 		const computedDisabled = useComputedDisabled( disabled );
 
@@ -172,35 +184,43 @@ Refer to https://doc.wikimedia.org/codex/latest/components/demos/field.html#prop
 
 		// An id attribute is added to the label in case it's useful to dev users.
 		const labelId = useId();
-		// The description ID is provided to the input for `aria-describedby`.
-		const descriptionId = useId();
-
-		// In the case of single input fields (not fieldsets), the input id is passed to the label
-		// and provided to the input component.
-		// For fieldsets, this is all taken care of by the native HTML elements (`<fieldset>` and
-		// `<legend>`).
 		const inputId = useId();
-
-		// Provide the input ID and description ID to child components
-		const computedInputId = computed( () => !isFieldset.value ? inputId : undefined );
-		provide( FieldInputIdKey, computedInputId );
-		const computedDescriptionId = computed(
-			() => !isFieldset.value && slots.description ? descriptionId : undefined
-		);
-		provide( FieldDescriptionIdKey, computedDescriptionId );
-
-		// Provide the values of the disabled and status props to child components.
-		provide( DisabledKey, computedDisabled );
-		provide( FieldStatusKey, status );
-
-		const validationMessage = computed( () => props.status !== 'default' && props.status in props.messages ?
-			props.messages[ props.status ] :
-			''
-		);
+		// The description ID, helpTextId and validationMessageId is needed for the
+		// `aria-describedby` when not a fieldset. They are used by `aria-describedby` even
+		// when the elements are not present in the DOM, but this isnt a problem
+		// because screenreaders ignore ids of elements that aren't present.
+		const descriptionId = useId();
+		const helpTextId = useId();
+		const validationMessageId = useId();
 
 		// We don't allow notice validation messages, but this assures TypeScript that we won't try
 		// passing 'default' to the type prop of the Message component.
 		const validationMessageType = computed( () => props.status === 'default' ? 'notice' : props.status );
+		// The validation message is only shown when the status is not 'default' and
+		// a message exists for that status or when a slot exists for the validation message type.
+		const validationMessage = computed(
+			() => props.status !== 'default' && props.status in props.messages ?
+				props.messages[ props.status ] : ''
+		);
+		let fieldsetDescribedby;
+
+		if ( !isFieldset.value ) {
+			// In the case of single input fields (not fieldsets), the ids for the input,
+			// description, help text and validation message are provided to the input.
+			// For fieldsets, this is taken care of by `<fieldset>` and `<legend>`
+			provide( FieldInputIdKey, computed( () => inputId ) );
+			provide( FieldDescriptionIdKey, computed( () => descriptionId ) );
+			provide( FieldHelpTextIdKey, computed( () => helpTextId ) );
+			provide( FieldValidationMessageIdKey, computed( () => validationMessageId ) );
+		} else {
+			// For fieldsets, the description is part of the `<legend>`, so the help text and
+			// validation message (when rendered) are referenced by the `<fieldset>` itself.
+			fieldsetDescribedby = computed( () => [ helpTextId, validationMessageId ].join( ' ' ) );
+		}
+
+		// Provide the values of the disabled and status props to child components.
+		provide( DisabledKey, computedDisabled );
+		provide( FieldStatusKey, status );
 
 		return {
 			rootClasses,
@@ -208,8 +228,11 @@ Refer to https://doc.wikimedia.org/codex/latest/components/demos/field.html#prop
 			labelId,
 			descriptionId,
 			inputId,
+			helpTextId,
+			validationMessageId,
 			validationMessage,
-			validationMessageType
+			validationMessageType,
+			fieldsetDescribedby
 		};
 	}
 } );

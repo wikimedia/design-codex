@@ -248,6 +248,8 @@ export const AllowArbitraryKey: InjectionKey<Ref<boolean>> = Symbol( 'CdxAllowAr
 // Keys for data provided by the Field component.
 export const FieldInputIdKey: InjectionKey<ComputedRef<string|undefined>> = Symbol( 'CdxFieldInputId' );
 export const FieldDescriptionIdKey: InjectionKey<ComputedRef<string|undefined>> = Symbol( 'CdxFieldDescriptionId' );
+export const FieldHelpTextIdKey: InjectionKey<ComputedRef<string|undefined>> = Symbol( 'CdxFieldHelpTextId' );
+export const FieldValidationMessageIdKey: InjectionKey<ComputedRef<string|undefined>> = Symbol( 'CdxFieldValidationMessageId' );
 export const FieldStatusKey: InjectionKey<Ref<ValidationStatusType>> = Symbol( 'CdxFieldStatus' );
 
 export const DisabledKey: InjectionKey<Ref<boolean>> = Symbol( 'CdxDisabled' );
