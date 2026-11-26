@@ -160,7 +160,7 @@ export default defineComponent( {
 
 		const bottomSheetTypeToggleValue = ref( false );
 
-		const computedBottomSheetType = computed( () => bottomSheetTypeToggleValue.value ? 'always' : true );
+		const computedBottomSheetType = computed( () => bottomSheetTypeToggleValue.value ? 'always' : 'responsive' );
 
 		return {
 			triggerButtonFull,

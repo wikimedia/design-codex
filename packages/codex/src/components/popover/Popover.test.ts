@@ -388,7 +388,7 @@ describe( 'Popover', () => {
 	} );
 
 	describe( 'bottom sheet variant', () => {
-		describe( 'when useBottomSheet is true and on mobile', () => {
+		describe( 'when useBottomSheet is "responsive" and on mobile', () => {
 			beforeEach( () => {
 				mockBreakpoint.mobile = true;
 				mockBreakpoint.tablet = false;
@@ -402,7 +402,7 @@ describe( 'Popover', () => {
 						anchor: toggleButton.vm.$el,
 						renderInPlace: true,
 						open: true,
-						useBottomSheet: true
+						useBottomSheet: 'responsive'
 					},
 					slots: { default: 'Popover Content' }
 				} );
@@ -417,7 +417,7 @@ describe( 'Popover', () => {
 						anchor: toggleButton.vm.$el,
 						renderInPlace: true,
 						open: true,
-						useBottomSheet: true,
+						useBottomSheet: 'responsive',
 						title: 'Bottom Sheet Title'
 					},
 					slots: { default: 'Popover Content' }
@@ -434,7 +434,7 @@ describe( 'Popover', () => {
 						anchor: toggleButton.vm.$el,
 						renderInPlace: true,
 						open: true,
-						useBottomSheet: true
+						useBottomSheet: 'responsive'
 					},
 					slots: { default: 'Popover Content' }
 				} );
@@ -450,7 +450,7 @@ describe( 'Popover', () => {
 						anchor: toggleButton.vm.$el,
 						renderInPlace: true,
 						open: true,
-						useBottomSheet: true,
+						useBottomSheet: 'responsive',
 						hideBackdrop: true
 					},
 					slots: { default: 'Popover Content' }
@@ -467,7 +467,7 @@ describe( 'Popover', () => {
 						anchor: toggleButton.vm.$el,
 						renderInPlace: true,
 						open: true,
-						useBottomSheet: true
+						useBottomSheet: 'responsive'
 					},
 					slots: { default: 'Popover Content' }
 				} );
@@ -487,7 +487,7 @@ describe( 'Popover', () => {
 						anchor: toggleButton.vm.$el,
 						renderInPlace: true,
 						open: true,
-						useBottomSheet: true
+						useBottomSheet: 'responsive'
 					},
 					slots: { default: 'Popover Content' }
 				} );
@@ -508,7 +508,7 @@ describe( 'Popover', () => {
 						anchor: toggleButton.vm.$el,
 						renderInPlace: true,
 						open: true,
-						useBottomSheet: true,
+						useBottomSheet: 'responsive',
 						primaryAction: { label: 'Save', actionType: 'progressive' },
 						defaultAction: { label: 'Cancel' }
 					},
@@ -531,7 +531,7 @@ describe( 'Popover', () => {
 						anchor: toggleButton.vm.$el,
 						renderInPlace: true,
 						open: true,
-						useBottomSheet: true,
+						useBottomSheet: 'responsive',
 						primaryAction: { label: 'Save', actionType: 'progressive' },
 						defaultAction: { label: 'Cancel' },
 						stackedActions: true
@@ -544,7 +544,7 @@ describe( 'Popover', () => {
 			} );
 		} );
 
-		describe( 'when useBottomSheet is true but on desktop', () => {
+		describe( 'when useBottomSheet is "responsive" but on desktop', () => {
 			beforeEach( () => {
 				mockBreakpoint.mobile = false;
 				mockBreakpoint.tablet = false;
@@ -558,7 +558,7 @@ describe( 'Popover', () => {
 						anchor: toggleButton.vm.$el,
 						renderInPlace: true,
 						open: true,
-						useBottomSheet: true
+						useBottomSheet: 'responsive'
 					},
 					slots: { default: 'Popover Content' }
 				} );
@@ -568,7 +568,7 @@ describe( 'Popover', () => {
 			} );
 		} );
 
-		describe( 'when useBottomSheet is false', () => {
+		describe( 'when useBottomSheet is "never"', () => {
 			beforeEach( () => {
 				mockBreakpoint.mobile = true;
 				mockBreakpoint.tablet = false;
@@ -582,13 +582,61 @@ describe( 'Popover', () => {
 						anchor: toggleButton.vm.$el,
 						renderInPlace: true,
 						open: true,
-						useBottomSheet: false
+						useBottomSheet: 'never'
 					},
 					slots: { default: 'Popover Content' }
 				} );
 
 				expect( wrapper.find( '.cdx-popover' ).exists() ).toBe( true );
 				expect( wrapper.find( '.cdx-popover--bottom-sheet' ).exists() ).toBe( false );
+			} );
+		} );
+
+		// DEPRECATED: Remove together with support for boolean useBottomSheet values.
+		describe( 'when useBottomSheet is a boolean', () => {
+			beforeEach( () => {
+				mockBreakpoint.mobile = true;
+				mockBreakpoint.tablet = false;
+				mockBreakpoint.desktop = false;
+				mockBreakpoint[ 'desktop-wide' ] = false;
+			} );
+
+			it( 'renders bottom sheet on mobile for true and warns once', async () => {
+				const warnSpy = vi.spyOn( console, 'warn' ).mockImplementation( () => undefined );
+				const wrapper = mount( CdxPopover, {
+					props: {
+						anchor: toggleButton.vm.$el,
+						renderInPlace: true,
+						open: true,
+						useBottomSheet: true
+					},
+					slots: { default: 'Popover Content' }
+				} );
+
+				expect( wrapper.find( '.cdx-popover--bottom-sheet' ).exists() ).toBe( true );
+				await wrapper.setProps( { useBottomSheet: false } );
+				expect( wrapper.find( '.cdx-popover--bottom-sheet' ).exists() ).toBe( false );
+				expect( warnSpy ).toHaveBeenCalledTimes( 1 );
+				expect( warnSpy.mock.calls[ 0 ][ 0 ] ).toContain(
+					'Boolean values for the "useBottomSheet" prop are deprecated'
+				);
+				warnSpy.mockRestore();
+			} );
+
+			it( 'does not warn for string values', () => {
+				const warnSpy = vi.spyOn( console, 'warn' ).mockImplementation( () => undefined );
+				mount( CdxPopover, {
+					props: {
+						anchor: toggleButton.vm.$el,
+						renderInPlace: true,
+						open: true,
+						useBottomSheet: 'responsive'
+					},
+					slots: { default: 'Popover Content' }
+				} );
+
+				expect( warnSpy ).not.toHaveBeenCalled();
+				warnSpy.mockRestore();
 			} );
 		} );
 	} );

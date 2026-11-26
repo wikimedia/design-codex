@@ -150,6 +150,7 @@ import useBreakpoint from '../../composables/useBreakpoint';
 import useResizeObserver from '../../composables/useResizeObserver';
 import useScrollLock from '../../composables/useScrollLock';
 import useFocusTrap from '../../composables/useFocusTrap';
+import useWarnOnce from '../../composables/useWarnOnce';
 import { unwrapElement } from '../../utils/unwrapElement';
 import { PrimaryModalAction, ModalAction, TeleportTarget, PopoverBottomSheetOption } from '../../types';
 import { oppositeSides } from '../../constants';
@@ -290,7 +291,7 @@ export default defineComponent( {
 
 		/**
 		 * Whether to hide the backdrop/scrim behind the bottom sheet.
-		 * Only applies when useBottomSheet is true and the bottom sheet layout is active.
+		 * Only applies when the bottom sheet layout is active.
 		 */
 		hideBackdrop: {
 			type: Boolean,
@@ -318,6 +319,15 @@ export default defineComponent( {
 
 	setup( props, { emit } ) {
 		const breakpoint = useBreakpoint();
+
+		// DEPRECATED: Remove together with support for boolean useBottomSheet values.
+		useWarnOnce(
+			() => typeof props.useBottomSheet === 'boolean',
+			'[CdxPopover]: Boolean values for the "useBottomSheet" prop are deprecated. ' +
+				'Use \'never\', \'responsive\' or \'always\' instead. ' +
+				'Refer to https://doc.wikimedia.org/codex/latest/components/demos/popover.html#props.'
+		);
+
 		// DEPRECATED: Support boolean values for useBottomSheet until they're removed.
 		const isBottomSheet = computed( () => {
 			const isResponsive = props.useBottomSheet === true || props.useBottomSheet === 'responsive';

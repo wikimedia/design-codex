@@ -107,7 +107,7 @@
 				title="Popover demo"
 				:default-action
 				:primary-action
-				:use-bottom-sheet="true"
+				use-bottom-sheet="responsive"
 				:stacked-actions="true"
 				:use-close-button="true"
 				:render-in-place="true"
@@ -132,7 +132,7 @@
 				title="Popover demo"
 				:default-action
 				:primary-action
-				:use-bottom-sheet="true"
+				use-bottom-sheet="responsive"
 				:stacked-actions="true"
 				:use-close-button="true"
 				:render-in-place="true"

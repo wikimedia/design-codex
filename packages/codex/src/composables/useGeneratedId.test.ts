@@ -1,7 +1,36 @@
 import { mount, shallowMount } from '@vue/test-utils';
+import type { MockInstance } from 'vitest';
 import useGeneratedId from './useGeneratedId';
 
 describe( 'useGeneratedId', () => {
+	// Hide the deprecation warning in all tests. A separate test checks it.
+	let warnSpy: MockInstance;
+	beforeAll( () => {
+		warnSpy = vi.spyOn( console, 'warn' ).mockImplementation( () => undefined );
+	} );
+	afterAll( () => {
+		warnSpy.mockRestore();
+	} );
+
+	it( 'warns once that it is deprecated', async () => {
+		vi.resetModules();
+		const { default: freshUseGeneratedId } = await import( './useGeneratedId' );
+		warnSpy.mockClear();
+		const Component = {
+			template: '<div :id="id">Test</div>',
+			setup() {
+				return { id: freshUseGeneratedId() };
+			}
+		};
+
+		shallowMount( Component );
+		shallowMount( Component );
+		expect( warnSpy ).toHaveBeenCalledTimes( 1 );
+		expect( warnSpy.mock.calls[ 0 ][ 0 ] ).toContain(
+			'useGeneratedId() is deprecated'
+		);
+	} );
+
 	describe( 'when called without an identifier argument', () => {
 		describe( 'and parent component has no "id" specified', () => {
 			const Component = {

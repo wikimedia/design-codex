@@ -85,8 +85,8 @@ export default defineComponent( {
 			default: false
 		},
 		useBottomSheet: {
-			type: Boolean,
-			default: false
+			type: String,
+			default: 'never'
 		},
 		hideBackdrop: {
 			type: Boolean,

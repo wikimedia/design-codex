@@ -1,6 +1,7 @@
-import { getCurrentInstance } from 'vue';
+import { getCurrentInstance, warn } from 'vue';
 import { LibraryPrefix } from '../constants';
 let counter = 0;
+let hasWarnedDeprecation = false;
 
 /**
  * DEPRECATED: Use Vue's useId() instead.
@@ -19,6 +20,11 @@ let counter = 0;
  * @return Generated ID
  */
 export default function useGeneratedId( identifier? : string ) : string {
+	// Warn only once per page, because each component instance calls this.
+	if ( !hasWarnedDeprecation ) {
+		warn( '[Codex]: useGeneratedId() is deprecated. Use Vue\'s useId() instead.' );
+		hasWarnedDeprecation = true;
+	}
 	const vm = getCurrentInstance();
 	const externalId = vm?.props.id as string|undefined ?? vm?.attrs.id as string|undefined;
 	if ( identifier ) {
