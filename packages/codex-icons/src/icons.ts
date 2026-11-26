@@ -295,7 +295,11 @@ export const cdxIconDraggableHorizontal = svgDraggableHorizontal;
 import svgDraggableVertical from './images/draggableVertical.svg';
 export const cdxIconDraggableVertical = svgDraggableVertical;
 
-// DEPRECATED: old name for draggableVertical, kept for backwards compatibility
+/**
+ * Old name of `cdxIconDraggableVertical`. Codex 3.0 removes it.
+ *
+ * @deprecated Use `cdxIconDraggableVertical` instead.
+ */
 export const cdxIconDraggable = cdxIconDraggableVertical;
 
 import svgDraggableXY from './images/draggableXY.svg';

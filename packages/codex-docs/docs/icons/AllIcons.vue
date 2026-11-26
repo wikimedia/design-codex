@@ -66,10 +66,13 @@ const columns = [
 	{ id: 'rtl', label: 'RTL icon' }
 ];
 
+// Do not show deprecated aliases, so that users pick the current names.
+const deprecatedIconNames = [ 'cdxIconDraggable' ];
+
 const displayIcons : DisplayIcon[] = [];
 for ( const [ iconName, icon ] of Object.entries( allIcons ) ) {
 	// Some of the exports are utility functions, filter those out
-	if ( typeof icon === 'function' ) {
+	if ( typeof icon === 'function' || deprecatedIconNames.includes( iconName ) ) {
 		continue;
 	}
 	if ( typeof icon !== 'string' && ( 'langCodeMap' in icon || 'shouldFlipExceptions' in icon ) ) {
