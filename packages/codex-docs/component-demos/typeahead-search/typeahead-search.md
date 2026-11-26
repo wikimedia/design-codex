@@ -333,8 +333,8 @@ search icon is automatically added for you.
 
 When your CSS-only TypeaheadSearch component will be swapped out for a Vue version that shows
 thumbnails (refer to the ["With initial input value" demo](#with-initial-input-value) above), apply
-the
-`.cdx-typeahead-search--show-thumbnail` class to the wrapper `<div>` to expand the start icon width.
+the `.cdx-typeahead-search--show-thumbnail` class to the wrapper `<div>`, so that its markup matches
+the Vue version.
 
 <cdx-demo-wrapper>
 <template v-slot:demo>
