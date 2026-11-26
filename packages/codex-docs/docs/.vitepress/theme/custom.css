@@ -411,6 +411,12 @@ body {
 }
 
 /* Mobile 'On this page' menu. */
+/* Make the button's arrow point down whether the menu is open or closed, like in the Select
+component. Add `.vpi-chevron-right` for higher specificity than VitePress's `.open > .icon`. */
+.VPLocalNav .VPLocalNavOutlineDropdown .vpi-chevron-right.icon {
+	transform: rotate( 90deg );
+}
+
 .VPLocalNav .items {
 	top: var( --spacing-300 );
 	border-radius: var( --border-radius-base );
