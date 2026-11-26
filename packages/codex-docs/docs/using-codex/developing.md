@@ -35,6 +35,70 @@ You may need to install other packages to use Codex in other ways:
 - To use Codex icons and icon utilities, install [`@wikimedia/codex-icons`](https://www.npmjs.com/package/@wikimedia/codex-icons) from npm
 - To use Codex CSS, Less, or Sass variables, install [`@wikimedia/codex-design-tokens`](https://www.npmjs.com/package/@wikimedia/codex-design-tokens) from npm
 
+### Using Codex from cdnjs
+
+Codex is also available on [cdnjs](https://cdnjs.com/), which is useful for prototypes and for pages
+without a build step. It is published there as three libraries:
+
+- [`codex`](https://cdnjs.com/libraries/codex): the components as an ES module (`codex.js`) and
+  their styles (`codex.style.css`, `codex.style-rtl.css`)
+- [`codex-icons`](https://cdnjs.com/libraries/codex-icons): the icons as an ES module
+  (`codex-icons.js`) and as JSON (`codex-icons.json`)
+- [`codex-design-tokens`](https://cdnjs.com/libraries/codex-design-tokens): the design tokens as CSS
+  variables (`theme-wikimedia-ui.css`)
+
+For [CSS-only components](#css-only-components), you only need the stylesheet.
+
+To use the Vue components, load them as an ES module. `codex.js` imports Vue as `vue`, so use an
+[import map](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap)
+to tell the browser where to find Vue. The full Vue build (`vue.esm-browser.prod.js`) is needed if
+you use the `template` option, as in this example:
+
+```html
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codex/2.8.0/codex.style.min.css">
+
+<script type="importmap">
+{
+	"imports": {
+		"vue": "https://cdnjs.cloudflare.com/ajax/libs/vue/3.5.46/vue.esm-browser.prod.min.js",
+		"@wikimedia/codex": "https://cdnjs.cloudflare.com/ajax/libs/codex/2.8.0/codex.min.js",
+		"@wikimedia/codex-icons": "https://cdnjs.cloudflare.com/ajax/libs/codex-icons/2.8.0/codex-icons.min.js"
+	}
+}
+</script>
+
+<div id="app"></div>
+
+<script type="module">
+import { createApp, ref } from 'vue';
+import { CdxButton, CdxIcon } from '@wikimedia/codex';
+import { cdxIconHeart } from '@wikimedia/codex-icons';
+
+createApp( {
+	components: { CdxButton, CdxIcon },
+	setup() {
+		const count = ref( 0 );
+		return { count, cdxIconHeart };
+	},
+	template: `
+		<cdx-button @click="count++">
+			<cdx-icon :icon="cdxIconHeart" /> Liked {{ count }} times
+		</cdx-button>
+	`
+} ).mount( '#app' );
+</script>
+```
+
+Replace `2.8.0` with the Codex version you want to use. All three Codex libraries are released
+with the same version number.
+
+::: tip Building a tool on Toolforge?
+Tools on [Toolforge](https://wikitech.wikimedia.org/wiki/Help:Toolforge) should load files from the
+[Toolforge mirror of cdnjs](https://cdnjs.toolforge.org/) instead, so that visitors' data isn't sent
+to a third party. Replace `https://cdnjs.cloudflare.com/ajax/libs/` with
+`https://tools-static.wmflabs.org/cdnjs/ajax/libs/` in the URLs above.
+:::
+
 ## Using components
 
 There are two types of components that you can import from the `@wikimedia/codex` package: [Vue 3 components](#vue-3-components) and [CSS-only components](#css-only-components).
