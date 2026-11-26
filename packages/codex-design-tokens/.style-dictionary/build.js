@@ -35,6 +35,21 @@ import {
 	cssVarTransform
 } from './transformers.js';
 
+/**
+ * Get the lines of the comment at the top of each generated file.
+ *
+ * @param {string} [mode] Name of the mode whose tokens the file contains, if any (T388735)
+ * @return {string[]}
+ */
+function getFileHeader( mode ) {
+	return [
+		'Codex Design Tokens v' + getPackageVersion(),
+		'Design System for Wikimedia',
+		...( mode ? [ 'Mode: ' + mode ] : [] ),
+		'See https://doc.wikimedia.org/codex/latest/design-tokens/overview.html'
+	];
+}
+
 // WikimediaUI theme, all platforms.
 const sdBase = new StyleDictionary( {
 	// Use "include" for the base files, so that the dark mode build can be added in "source" below
@@ -49,14 +64,7 @@ const sdBase = new StyleDictionary( {
 
 	hooks: {
 		fileHeaders: {
-			codexDefaultFileHeader: () => {
-				const packageVersion = getPackageVersion();
-				return [
-					'Codex Design Tokens v' + packageVersion,
-					'Design System for Wikimedia',
-					'See https://doc.wikimedia.org/codex/latest/design-tokens/overview.html'
-				];
-			}
+			codexDefaultFileHeader: () => getFileHeader()
 		},
 		formats: {
 			'custom/css': createCustomStyleFormatter( 'css' ),
@@ -188,7 +196,8 @@ await ( await sdBase.extend( {
 					options: {
 						outputFilter: isColorProperty,
 						outputReferences: true,
-						selector: '.cdx-mode-light()'
+						selector: '.cdx-mode-light()',
+						fileHeader: () => getFileHeader( 'light' )
 					}
 				},
 				{
@@ -197,7 +206,8 @@ await ( await sdBase.extend( {
 					options: {
 						outputFilter: isTypographyProperty,
 						outputReferences: true,
-						selector: '.cdx-mode-medium()'
+						selector: '.cdx-mode-medium()',
+						fileHeader: () => getFileHeader( 'medium' )
 					}
 				}
 			]
@@ -265,7 +275,7 @@ for ( const mode of modes ) {
 				transformGroup: 'codex/stylesheet',
 				buildPath: 'dist/',
 				options: {
-					fileHeader: 'codexDefaultFileHeader'
+					fileHeader: () => getFileHeader( mode )
 				},
 				files: [
 					{
