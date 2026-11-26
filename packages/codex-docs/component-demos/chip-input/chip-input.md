@@ -22,6 +22,10 @@ const controlsConfig = [
 	{
 		name: 'readonly',
 		type: 'boolean'
+	},
+	{
+		name: 'placeholder',
+		type: 'text'
 	}
 ];
 </script>

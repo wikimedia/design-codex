@@ -28,6 +28,10 @@ const controlsConfig = [
 	{
 		name: 'highlightQuery',
 		type: 'boolean'
+	},
+	{
+		name: 'placeholder',
+		type: 'text'
 	}
 ];
 </script>
