@@ -257,6 +257,28 @@ describe( 'MultiselectLookup', () => {
 				await wrapper.find( 'input' ).trigger( 'keydown', { key: ' ' } );
 				expect( wrapper.find( '.cdx-menu' ).isVisible() ).toBe( false );
 			} );
+
+			it.each( [ 'Home', 'End' ] )( 'does not pass the %s key to handler, so it moves the cursor in the input', async ( key ) => {
+				const wrapper = mount( CdxMultiselectLookup, {
+					props: { ...defaultProps, menuItems }
+				} );
+				const event = new KeyboardEvent( 'keydown', { key, cancelable: true } );
+				wrapper.find( 'input' ).element.dispatchEvent( event );
+				await nextTick();
+				expect( event.defaultPrevented ).toBe( false );
+				expect( wrapper.find( '.cdx-menu' ).isVisible() ).toBe( false );
+			} );
+
+			it.each( [
+				[ 'Ctrl+Home', { key: 'Home', ctrlKey: true } ],
+				[ 'Cmd+End', { key: 'End', metaKey: true } ]
+			] )( 'passes %s to handler', async ( _, eventInit ) => {
+				const wrapper = mount( CdxMultiselectLookup, {
+					props: { ...defaultProps, menuItems }
+				} );
+				await wrapper.find( 'input' ).trigger( 'keydown', eventInit );
+				expect( wrapper.find( '.cdx-menu' ).isVisible() ).toBe( true );
+			} );
 		} );
 
 		describe( 'and the Lookup is disabled', () => {

@@ -374,13 +374,17 @@ export default defineComponent( {
 		 * The space key should always do its default function of adding a space character,
 		 * and doesn't open the menu.
 		 *
+		 * The Home and End keys (but not Ctrl/Cmd+Home/End) should move the cursor in the input
+		 * rather than the highlight in the menu, like in Lookup and Combobox (T392701, T314728).
+		 *
 		 * @param e
 		 */
 		function onKeydown( e: KeyboardEvent ) {
 			if ( !menu.value ||
 				computedDisabled.value ||
 				props.menuItems.length === 0 && !showNoResults.value ||
-				e.key === ' ' ) {
+				e.key === ' ' ||
+				( e.key === 'Home' || e.key === 'End' ) && !e.ctrlKey && !e.metaKey ) {
 				return;
 			}
 			menu.value.delegateKeyNavigation( e );
