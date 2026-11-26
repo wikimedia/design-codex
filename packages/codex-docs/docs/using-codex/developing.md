@@ -341,15 +341,20 @@ The components package exports the following things:
 	  It lives in the [icons package](#wikimedia-codex-icons) instead.
 
 #### Files
-Releases of the components package contain the following files:
-- `codex.js`: CommonJS build. Suitable for use within MediaWiki.
-- `codex.umd.js`: UMD build of Codex. Suitable for inclusion via a plain script tag or CDN.
-- `codex.mjs`: ES module build of Codex, which uses ES6 `import` and `export` syntax.
+Releases of the components package contain the following files in the `dist/` directory:
+- `codex.js`: ES module build of Codex, which uses ES6 `import` and `export` syntax.
+- `codex.cjs`: CommonJS build of Codex.
+- `codex.umd.cjs`: UMD build of Codex. Suitable for inclusion via a plain script tag.
 - `codex.style.css`: Styles for all components, for use in left-to-right (LTR) languages.
 - `codex.style-rtl.css`: Styles for all components, for use in right-to-left (RTL) languages.
   For more information on right-to-left support, visit [the section on bidirectionality](#bidirectionality).
-- `index.d.ts`: Entry point for TypeScript type information; the actual types are defined in
-  various `.d.ts` files in the `src/` directory.
+- `codex.style-bidi.css`: Experimental styles for all components that support both directions on
+  the same page. See [the section on bidirectionality](#bidirectionality).
+- `messageKeys.json`: A list of the keys of all interface messages that Codex uses.
+- `modules/`: Separate CommonJS builds and styles of each component and composable.
+- `mixins/`: Less mixins. See [Using Less mixins](#using-less-mixins).
+- `types/lib.d.ts`: Entry point for TypeScript type information; the actual types are defined in
+  the other `.d.ts` files in the `types/` directory.
 
 ### `@wikimedia/codex-icons`
 This package contains icons that can be used with the components from the Vue components package,
@@ -373,13 +378,16 @@ The icons package exports the following things:
 - TypeScript type definitions for the `Icon` type and related types.
 
 #### Files
-Releases of the icons package contain the following files:
-- `codex-icons.mjs`: ES module build, which uses ES6 `import` and `export` syntax.
-- `codex-icons.js`: CommonJS build. Suitable for use in NodeJs.
+Releases of the icons package contain the following files in the `dist/` directory:
+- `codex-icons.js`: ES module build, which uses ES6 `import` and `export` syntax.
+- `codex-icons.cjs`: CommonJS build. Suitable for use in Node.js.
 - `codex-icons.json`: JSON file with all icon strings and objects, to facilitate use of the icons
   in languages other than JavaScript. This is the file that MediaWiki uses.
-- `index.d.ts`: Entry point for the TypeScript type information; refers to `icons.d.ts`, `types.d.ts`
-  and `util.d.ts` for the actual type definitions.
+- `codex-icon-paths.less`: The icons' SVG paths as Less variables, used by the
+  [CSS-only icon mixin](#css-only-icons).
+- `images/`: Each icon as a separate SVG file.
+- `types/index.d.ts`: Entry point for the TypeScript type information; refers to `icons.d.ts`,
+  `types.d.ts` and `utils.d.ts` for the actual type definitions.
 
 ### `@wikimedia/codex-design-tokens`
 This package contains design tokens, which are style variables that can be used to write styles
