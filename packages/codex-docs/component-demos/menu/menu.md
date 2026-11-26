@@ -250,11 +250,15 @@ group features.
 
 </cdx-accordion>
 
-A menu group should always have a title, but the title can be visually-hidden if it's obvious from
+#### With visually hidden titles
+
+A menu group should always have a title, but the title can be visually hidden if it's obvious from
 context what the group represents. In such cases, dividers will separate the groups of menu items.
+In the example below, the titles of all menu groups are visually hidden.
 
 <cdx-demo-best-practices>
-<cdx-demo-best-practice type="dont">Avoid mixing menu groups with visible titles and menu groups with visually-hidden titles.</cdx-demo-best-practice>
+<cdx-demo-best-practice>Visually hide the titles of either all menu groups in a Menu or none of them.</cdx-demo-best-practice>
+<cdx-demo-best-practice type="dont">Avoid mixing menu groups with visible titles and menu groups with visually hidden titles.</cdx-demo-best-practice>
 </cdx-demo-best-practices>
 
 <cdx-demo-wrapper>
