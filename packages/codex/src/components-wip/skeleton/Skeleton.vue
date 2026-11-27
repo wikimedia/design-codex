@@ -25,7 +25,7 @@
 
 <script lang="ts">
 import { PropType, defineComponent, computed, ref, toRef, watch, onMounted, onBeforeUnmount } from 'vue';
-import useI18n from '../../composables/useI18n';
+import useI18nWithOverride from '../../composables/useI18nWithOverride';
 import { SkeletonShape } from '../../types';
 import { skeletonShapeValidator, SkeletonAnnouncementDelay } from '../../constants';
 
@@ -68,11 +68,26 @@ export default defineComponent( {
 		announce: {
 			type: Boolean,
 			default: false
+		},
+
+		/**
+		 * Text of the status announcement, for example "Loading search results".
+		 *
+		 * Only used when `announce` is set. Omit this prop to use the default
+		 * value, "Loading".
+		 */
+		statusText: {
+			type: String,
+			default: ''
 		}
 	},
 
 	setup( props ) {
-		const labelText = useI18n( 'cdx-skeleton-label', 'Loading' );
+		const labelText = useI18nWithOverride(
+			toRef( props, 'statusText' ),
+			'cdx-skeleton-label',
+			'Loading'
+		);
 
 		const rootClasses = computed( (): Record<string, boolean> => ( {
 			[ `cdx-skeleton--${ props.shape }` ]: true

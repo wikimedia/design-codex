@@ -119,6 +119,44 @@ describe( 'Skeleton', () => {
 			expect( wrapper.find( '[role="status"]' ).text() ).toBe( 'Translated loading text' );
 		} );
 
+		it( 'uses the statusText prop for the announcement when it is set', async () => {
+			const wrapper = mount( CdxSkeleton, {
+				props: { announce: true, statusText: 'Loading search results' },
+				global: {
+					provide: {
+						CdxI18nFunction: () => 'Translated loading text'
+					}
+				}
+			} );
+			await vi.advanceTimersByTimeAsync( SkeletonAnnouncementDelay );
+			expect( wrapper.find( '[role="status"]' ).text() ).toBe( 'Loading search results' );
+		} );
+
+		it( 'uses the default text when statusText is empty', async () => {
+			const wrapper = mount( CdxSkeleton, {
+				props: { announce: true, statusText: '' }
+			} );
+			await vi.advanceTimersByTimeAsync( SkeletonAnnouncementDelay );
+			expect( wrapper.find( '[role="status"]' ).text() ).toBe( 'Loading' );
+		} );
+
+		it( 'updates the announcement when statusText changes', async () => {
+			const wrapper = mount( CdxSkeleton, {
+				props: { announce: true, statusText: 'Loading search results' }
+			} );
+			await vi.advanceTimersByTimeAsync( SkeletonAnnouncementDelay );
+
+			await wrapper.setProps( { statusText: 'Loading more search results' } );
+			expect( wrapper.find( '[role="status"]' ).text() ).toBe( 'Loading more search results' );
+		} );
+
+		it( 'does not render a status announcement when only statusText is set', () => {
+			const wrapper = mount( CdxSkeleton, {
+				props: { statusText: 'Loading search results' }
+			} );
+			expect( wrapper.find( '[role="status"]' ).exists() ).toBe( false );
+		} );
+
 		it( 'hides the shimmer from assistive technology', () => {
 			const wrapper = mount( CdxSkeleton, { props: { announce: true } } );
 			expect( wrapper.find( '.cdx-skeleton__shimmer' ).attributes( 'aria-hidden' ) )
