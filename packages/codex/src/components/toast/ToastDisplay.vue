@@ -467,8 +467,27 @@ export default defineComponent( {
 	}
 
 	&__message {
+		// Let the action button move below the icon and text when it doesn't fit next to
+		// them, for example on mobile or with a long button label (T419474).
+		flex-wrap: wrap;
 		margin: 0;
 		box-shadow: @box-shadow-large;
+
+		// The text takes the width it needs, but never more than the space next to the icon,
+		// so it always stays next to the icon. If the action button fits next to the text,
+		// it stays on the same row. If not, it moves to its own row instead of squeezing
+		// the text.
+		.cdx-message__content {
+			max-width: calc( 100% - @size-icon-medium - @spacing-50 );
+		}
+
+		// On its own row, align the action button to the end, like the actions in Dialog
+		// and Popover. Don't let a long label overflow the Toast: Button ends it with an
+		// ellipsis instead.
+		.cdx-message__action-button.cdx-button {
+			max-width: @size-full;
+			margin-left: auto;
+		}
 
 		@media screen and ( max-width: @max-width-breakpoint-mobile ) {
 			.cdx-message__dismiss-button {

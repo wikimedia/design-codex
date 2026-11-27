@@ -118,6 +118,49 @@
 			</cdx-toast>
 		</div>
 
+		<h3>With a long action button label</h3>
+		<div class="cdx-demo__content__sectioning">
+			<cdx-button @click="showToastLongAction1 = true">
+				Short text, long action
+			</cdx-button>
+			<cdx-toast
+				v-if="showToastLongAction1"
+				type="success"
+				action-button-label="Action with longer text"
+				:auto-dismiss="false"
+				@user-dismissed="showToastLongAction1 = false"
+				@action-button-click="showToastLongAction1 = false"
+			>
+				Toast with a success message
+			</cdx-toast>
+			<cdx-button @click="showToastLongAction2 = true">
+				Long text, long action
+			</cdx-button>
+			<cdx-toast
+				v-if="showToastLongAction2"
+				type="notice"
+				action-button-label="Open my drafts page"
+				:auto-dismiss="false"
+				@user-dismissed="showToastLongAction2 = false"
+				@action-button-click="showToastLongAction2 = false"
+			>
+				Your draft has been saved. You can find it on your user page under "My drafts".
+			</cdx-toast>
+			<cdx-button @click="showToastLongAction3 = true">
+				Very long action label
+			</cdx-button>
+			<cdx-toast
+				v-if="showToastLongAction3"
+				type="warning"
+				action-button-label="Review all the changes made to this page since your visit"
+				:auto-dismiss="false"
+				@user-dismissed="showToastLongAction3 = false"
+				@action-button-click="showToastLongAction3 = false"
+			>
+				This page has changed
+			</cdx-toast>
+		</div>
+
 		<h3>Toast Container with useToast</h3>
 		<p>
 			ToastContainer works with the <code>useToast</code> composable to
@@ -226,6 +269,9 @@ const showToast5 = ref( false );
 const showToast6 = ref( false );
 const showToast7 = ref( false );
 const showToastLong = ref( false );
+const showToastLongAction1 = ref( false );
+const showToastLongAction2 = ref( false );
+const showToastLongAction3 = ref( false );
 
 const toast = useToast();
 
