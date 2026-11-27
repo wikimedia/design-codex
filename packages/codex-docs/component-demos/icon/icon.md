@@ -5,6 +5,7 @@ import ConfigurableIcon from '@/../component-demos/icon/examples/ConfigurableIco
 import IconSizes from '@/../component-demos/icon/examples/IconSizes.vue';
 import IconInButton from '@/../component-demos/icon/examples/IconInButton.vue';
 import IconColor from '@/../component-demos/icon/examples/IconColor.vue';
+import IconCustom from '@/../component-demos/icon/examples/IconCustom.vue';
 import tokens from '@wikimedia/codex-design-tokens/theme-wikimedia-ui.json';
 
 const controlsConfig = [
@@ -237,6 +238,32 @@ Journal icon in RTL: <cdx-icon :icon="cdxIconJournal" dir="rtl" />
 ```
 
 </cdx-accordion>
+
+### Using a custom icon
+
+If Codex doesn't have the icon you need,
+[request or contribute it](../../contributing/contributing-icons.md). Use a custom icon only as an
+exception. You can pass a custom icon to the Icon component in the same format as Codex icons, for
+example a string with the shapes of a 20×20 SVG image. Learn how to
+[make and load custom icons](../../using-codex/developing.md#custom-icons), also in MediaWiki.
+
+<cdx-demo-wrapper>
+<template v-slot:demo>
+	<icon-custom />
+</template>
+
+<template v-slot:code>
+
+:::code-group
+
+<<< @/../component-demos/icon/examples/IconCustom.vue [NPM]
+
+<<< @/../component-demos/icon/examples-mw/IconCustom.vue [MediaWiki]
+
+:::
+
+</template>
+</cdx-demo-wrapper>
 
 ## Technical implementation
 
@@ -597,6 +624,9 @@ To use a custom icon:
 - Set the first parameter of the `.cdx-mixin-css-icon()` mixin to `'none'`
 - Set `mask-image` and `-webkit-mask-image` to a URL that points to the icon image (this can be a
   data URL)
+
+To load the icon from an SVG file, also in MediaWiki, see
+[custom icons in CSS-only components](../../using-codex/developing.md#custom-icons-in-css-only-components).
 
 :::warning
 You must set both `mask-image` and `-webkit-mask-image`, because many browsers only respect the

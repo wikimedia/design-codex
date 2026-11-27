@@ -257,6 +257,153 @@ element.
 
 For more information about the CSS-only icon, visit the [Icon demo page](../components/demos/icon.md#css-only-version).
 
+### Custom icons
+
+First check the [list of all icons](../icons/all-icons.md). If Codex doesn't have the icon you
+need, [request or contribute it](../contributing/contributing-icons.md). Icons in Codex stay
+consistent with each other, and other projects can reuse them. Use a custom icon only as an
+exception.
+
+#### Custom icons in Vue
+
+A custom icon uses the same format as the icons in `@wikimedia/codex-icons`. The simplest format
+is a string with the shapes of an SVG image:
+
+- Draw the icon on a 20×20 pixel canvas. The Icon component shows it in an `<svg>` element with
+  `viewBox="0 0 20 20"`.
+- Leave out the `<svg>` element and any `<?xml ?>` declaration. Only include the shapes, such as
+  `<path>` or `<circle>` elements.
+- Don't set a fill color. The icon then takes the color of the surrounding text, like Codex icons
+  do, for example in a destructive Button or in dark mode.
+
+```vue
+<template>
+	<cdx-icon :icon="myIconRing" />
+</template>
+
+<script>
+import { defineComponent } from 'vue';
+import { CdxIcon } from '@wikimedia/codex';
+
+// A ring: the shapes of a 20×20 SVG image, without the <svg> element.
+const myIconRing = '<path d="M10 0a10 10 0 1 0 0 20 10 10 0 0 0 0-20m0 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12"/>';
+
+export default defineComponent( {
+	components: { CdxIcon },
+	setup() {
+		return {
+			myIconRing
+		};
+	}
+} );
+</script>
+```
+
+You can pass a custom icon to the Icon component, and to any other prop that takes a Codex icon,
+like the `startIcon` prop of [TextInput](../components/demos/text-input.md).
+
+A custom icon can also be one of these formats, like the icons in Codex:
+
+| Format | Use it for |
+| -- | -- |
+| `'<path d="…"/>'` | One icon for all languages and directions |
+| `{ path: 'M…' }` | The same, with only the `d` value of a single `<path>` |
+| `{ ltr: '…', shouldFlip: true }` | An icon that is mirrored in right-to-left (RTL) languages |
+| `{ ltr: '…', rtl: '…' }` | Different icons for left-to-right and right-to-left languages |
+| `{ langCodeMap: { fr: '…' }, default: '…' }` | Different icons for some languages |
+
+In TypeScript, use the `Icon` type from `@wikimedia/codex-icons` for custom icons.
+
+:::warning
+The Icon component inserts the SVG string into the page as HTML. Only use icon strings from your
+own code. Never build them from user input.
+:::
+
+#### Custom icons in CSS-only components
+
+Set the first parameter of the CSS icon mixin to `'none'`, and set `mask-image` and
+`-webkit-mask-image` to the icon image. The image can be a data URL or the URL of an SVG file.
+Unlike in Vue, this is a complete SVG file, including the `<svg>` element and its
+`viewBox="0 0 20 20"`.
+
+```less
+@import ( reference ) '@wikimedia/codex-design-tokens/theme-wikimedia-ui.less';
+@import ( reference ) '@wikimedia/codex/mixins/css-icon.less';
+
+.my-icon-class--ring {
+	.cdx-mixin-css-icon( 'none' );
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+	-webkit-mask-image: url( images/ring.svg );
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+	mask-image: url( images/ring.svg );
+}
+```
+
+The other parameters of the mixin, like the color and size, work the same as for Codex icons.
+Visit the [Icon demo page](../components/demos/icon.md#custom-icon) for an example with a data URL.
+
+#### Custom icons in MediaWiki
+
+In MediaWiki, `CodexModule::getIcons` only provides the icons in Codex. Put your custom icons in a
+JSON file in the `packageFiles` of your ResourceLoader module, next to the Codex icons. For example,
+in `extension.json`:
+
+```json
+{
+	"ResourceModules": {
+		"ext.myExtension": {
+			"packageFiles": [
+				"init.js",
+				"App.vue",
+				{
+					"name": "icons.json",
+					"callback": "MediaWiki\\ResourceLoader\\CodexModule::getIcons",
+					"callbackParam": [
+						"cdxIconTrash"
+					]
+				},
+				"customIcons.json"
+			],
+			"dependencies": [
+				"vue",
+				"@wikimedia/codex"
+			]
+		}
+	}
+}
+```
+
+And in `customIcons.json`:
+
+```json
+{
+	"myIconRing": "<path d=\"M10 0a10 10 0 1 0 0 20 10 10 0 0 0 0-20m0 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12\"/>"
+}
+```
+
+Then load both in your component:
+
+```js
+const { cdxIconTrash } = require( './icons.json' );
+const { myIconRing } = require( './customIcons.json' );
+```
+
+For CSS-only components, import `mediawiki.skin.variables.less`, which includes the CSS icon mixin,
+and use the mixin as described above. ResourceLoader resolves the URL of an SVG file relative to the
+Less file.
+
+```less
+@import 'mediawiki.skin.variables.less';
+
+.my-icon-class--ring {
+	.cdx-mixin-css-icon( 'none' );
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+	-webkit-mask-image: url( images/ring.svg );
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+	mask-image: url( images/ring.svg );
+}
+```
+
 ## Using design tokens
 Import the appropriate design tokens theme file in your CSS, Less, or SCSS code to access Codex
 design tokens.

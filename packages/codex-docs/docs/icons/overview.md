@@ -40,6 +40,14 @@ your application.
 
 Learn how to [use Codex icons in MediaWiki](https://www.mediawiki.org/wiki/Codex#Using_Codex_icons).
 
+### Custom icons
+
+If Codex doesn't have the icon you need,
+[request or contribute it](../contributing/contributing-icons.md). Icons in Codex stay consistent
+with each other, and other projects can reuse them. Use a custom icon only as an exception. If you
+do need one, learn how to [use custom icons](../using-codex/developing.md#custom-icons) in Vue, in
+CSS-only components and in MediaWiki.
+
 ## Resources
 
 - Learn how to [contribute or request an icon](../contributing/overview.html)
