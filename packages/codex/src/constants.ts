@@ -212,6 +212,18 @@ export const SkeletonShapes = [
 export const skeletonShapeValidator = makeStringTypeValidator( SkeletonShapes );
 
 /**
+ * Delay before Skeleton adds its "Loading" text to the status region, in milliseconds.
+ *
+ * Screen readers only announce changes inside a live region that is already
+ * on the page. A region that arrives with its text already in it is not
+ * announced. The delay gives screen readers time to notice the empty region first.
+ * If the Skeleton is removed before the delay ends, there is no announcement.
+ *
+ * @see https://tetralogical.com/blog/2024/05/01/why-are-my-live-regions-not-working/
+ */
+export const SkeletonAnnouncementDelay = 100;
+
+/**
  * Available options for Accordion's `separation` prop.
  */
 export const AccordionSeparations = [

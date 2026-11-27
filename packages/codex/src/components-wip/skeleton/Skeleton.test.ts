@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import CdxSkeleton from './Skeleton.vue';
-import { SkeletonShapes } from '../../constants';
+import { SkeletonShapes, SkeletonAnnouncementDelay } from '../../constants';
 import { SkeletonShape } from '../../types';
 
 describe( 'Skeleton', () => {
@@ -32,11 +32,66 @@ describe( 'Skeleton', () => {
 	} );
 
 	describe( 'announce prop', () => {
-		it( 'renders a status announcement when announce is true', () => {
+		beforeEach( () => {
+			vi.useFakeTimers();
+		} );
+
+		afterEach( () => {
+			vi.useRealTimers();
+		} );
+
+		it( 'renders an empty status region first, then adds the text after a delay', async () => {
 			const wrapper = mount( CdxSkeleton, { props: { announce: true } } );
 			const status = wrapper.find( '[role="status"]' );
 			expect( status.exists() ).toBe( true );
+			expect( status.attributes( 'aria-live' ) ).toBe( 'polite' );
+			expect( status.text() ).toBe( '' );
+
+			await vi.advanceTimersByTimeAsync( SkeletonAnnouncementDelay - 1 );
+			expect( status.text() ).toBe( '' );
+
+			await vi.advanceTimersByTimeAsync( 1 );
 			expect( status.text() ).toBe( 'Loading' );
+		} );
+
+		it( 'adds the text after a delay when announce is turned on later', async () => {
+			const wrapper = mount( CdxSkeleton );
+			await vi.advanceTimersByTimeAsync( SkeletonAnnouncementDelay );
+
+			await wrapper.setProps( { announce: true } );
+			const status = wrapper.find( '[role="status"]' );
+			expect( status.text() ).toBe( '' );
+
+			await vi.advanceTimersByTimeAsync( SkeletonAnnouncementDelay );
+			expect( status.text() ).toBe( 'Loading' );
+		} );
+
+		it( 'removes the status region when announce is turned off', async () => {
+			const wrapper = mount( CdxSkeleton, { props: { announce: true } } );
+			await vi.advanceTimersByTimeAsync( SkeletonAnnouncementDelay );
+
+			await wrapper.setProps( { announce: false } );
+			expect( wrapper.find( '[role="status"]' ).exists() ).toBe( false );
+		} );
+
+		it( 'starts the delay again when announce is turned off and on', async () => {
+			const wrapper = mount( CdxSkeleton, { props: { announce: true } } );
+			await vi.advanceTimersByTimeAsync( SkeletonAnnouncementDelay );
+
+			await wrapper.setProps( { announce: false } );
+			await wrapper.setProps( { announce: true } );
+			expect( wrapper.find( '[role="status"]' ).text() ).toBe( '' );
+
+			await vi.advanceTimersByTimeAsync( SkeletonAnnouncementDelay );
+			expect( wrapper.find( '[role="status"]' ).text() ).toBe( 'Loading' );
+		} );
+
+		it( 'clears the pending timer when the Skeleton is unmounted', () => {
+			const wrapper = mount( CdxSkeleton, { props: { announce: true } } );
+			expect( vi.getTimerCount() ).toBe( 1 );
+
+			wrapper.unmount();
+			expect( vi.getTimerCount() ).toBe( 0 );
 		} );
 
 		it( 'does not render a status announcement when announce is false', () => {
@@ -49,7 +104,7 @@ describe( 'Skeleton', () => {
 			expect( wrapper.find( '[role="status"]' ).exists() ).toBe( false );
 		} );
 
-		it( 'uses the i18n message for the announcement when one is provided', () => {
+		it( 'uses the i18n message for the announcement when one is provided', async () => {
 			const wrapper = mount( CdxSkeleton, {
 				props: { announce: true },
 				global: {
@@ -60,6 +115,7 @@ describe( 'Skeleton', () => {
 					}
 				}
 			} );
+			await vi.advanceTimersByTimeAsync( SkeletonAnnouncementDelay );
 			expect( wrapper.find( '[role="status"]' ).text() ).toBe( 'Translated loading text' );
 		} );
 

@@ -15,7 +15,8 @@ exports[`Skeleton > matches the snapshot > Case 0 Default props: ({}) => HTML 1`
   <!--
 			Visually-hidden status announcement. It is opt-in. Enable it on
 			exactly one skeleton per loading region to prevent repeated
-			"Loading" announcements.
+			"Loading" announcements. The region is rendered empty first, and
+			the text is added after a delay, so that screen readers announce it.
 		-->
   <!--v-if-->
 </span>
@@ -36,7 +37,8 @@ exports[`Skeleton > matches the snapshot > Case 1 line shape: ({ shape: 'line' }
   <!--
 			Visually-hidden status announcement. It is opt-in. Enable it on
 			exactly one skeleton per loading region to prevent repeated
-			"Loading" announcements.
+			"Loading" announcements. The region is rendered empty first, and
+			the text is added after a delay, so that screen readers announce it.
 		-->
   <!--v-if-->
 </span>
@@ -57,7 +59,8 @@ exports[`Skeleton > matches the snapshot > Case 2 rectangle shape: ({ shape: 're
   <!--
 			Visually-hidden status announcement. It is opt-in. Enable it on
 			exactly one skeleton per loading region to prevent repeated
-			"Loading" announcements.
+			"Loading" announcements. The region is rendered empty first, and
+			the text is added after a delay, so that screen readers announce it.
 		-->
   <!--v-if-->
 </span>
@@ -78,14 +81,14 @@ exports[`Skeleton > matches the snapshot > Case 3 line shape with announcement: 
   <!--
 			Visually-hidden status announcement. It is opt-in. Enable it on
 			exactly one skeleton per loading region to prevent repeated
-			"Loading" announcements.
+			"Loading" announcements. The region is rendered empty first, and
+			the text is added after a delay, so that screen readers announce it.
 		-->
   <span
+    aria-live="polite"
     class="cdx-skeleton__label"
     role="status"
-  >
-    Loading
-  </span>
+  />
 </span>
 `;
 
@@ -104,13 +107,13 @@ exports[`Skeleton > matches the snapshot > Case 4 rectangle shape with announcem
   <!--
 			Visually-hidden status announcement. It is opt-in. Enable it on
 			exactly one skeleton per loading region to prevent repeated
-			"Loading" announcements.
+			"Loading" announcements. The region is rendered empty first, and
+			the text is added after a delay, so that screen readers announce it.
 		-->
   <span
+    aria-live="polite"
     class="cdx-skeleton__label"
     role="status"
-  >
-    Loading
-  </span>
+  />
 </span>
 `;

@@ -11,21 +11,23 @@
 		<!--
 			Visually-hidden status announcement. It is opt-in. Enable it on
 			exactly one skeleton per loading region to prevent repeated
-			"Loading" announcements.
+			"Loading" announcements. The region is rendered empty first, and
+			the text is added after a delay, so that screen readers announce it.
 		-->
 		<span
 			v-if="announce"
 			class="cdx-skeleton__label"
 			role="status"
-		>{{ labelText }}</span>
+			aria-live="polite"
+		>{{ showLabel ? labelText : '' }}</span>
 	</span>
 </template>
 
 <script lang="ts">
-import { PropType, defineComponent, computed } from 'vue';
+import { PropType, defineComponent, computed, ref, toRef, watch, onMounted, onBeforeUnmount } from 'vue';
 import useI18n from '../../composables/useI18n';
 import { SkeletonShape } from '../../types';
-import { skeletonShapeValidator } from '../../constants';
+import { skeletonShapeValidator, SkeletonAnnouncementDelay } from '../../constants';
 
 /**
  * A loading placeholder that approximates the shape of the UI element it replaces.
@@ -58,6 +60,10 @@ export default defineComponent( {
 		 * Set to `true` on exactly one skeleton per loading region. Leave it unset
 		 * on the other skeletons in the group, so that only a single "Loading"
 		 * announcement is made.
+		 *
+		 * The "Loading" text is added after a short delay. If the skeleton is
+		 * removed before the delay ends, there is no announcement. This prevents
+		 * an announcement for content that loads almost immediately.
 		 */
 		announce: {
 			type: Boolean,
@@ -72,9 +78,44 @@ export default defineComponent( {
 			[ `cdx-skeleton--${ props.shape }` ]: true
 		} ) );
 
+		// Whether the text is in the status region yet.
+		const showLabel = ref( false );
+		let labelTimeout: ReturnType<typeof setTimeout> | undefined;
+
+		function clearLabelTimeout() {
+			if ( labelTimeout !== undefined ) {
+				clearTimeout( labelTimeout );
+				labelTimeout = undefined;
+			}
+		}
+
+		/**
+		 * Render the status region empty, then add the text after a delay.
+		 *
+		 * Screen readers don't announce a live region that arrives with its
+		 * text already in it. See SkeletonAnnouncementDelay.
+		 *
+		 * @see https://tetralogical.com/blog/2024/05/01/why-are-my-live-regions-not-working/
+		 */
+		function scheduleLabel() {
+			clearLabelTimeout();
+			showLabel.value = false;
+			if ( props.announce ) {
+				labelTimeout = setTimeout( () => {
+					showLabel.value = true;
+					labelTimeout = undefined;
+				}, SkeletonAnnouncementDelay );
+			}
+		}
+
+		onMounted( scheduleLabel );
+		watch( toRef( props, 'announce' ), scheduleLabel );
+		onBeforeUnmount( clearLabelTimeout );
+
 		return {
 			rootClasses,
-			labelText
+			labelText,
+			showLabel
 		};
 	}
 } );
