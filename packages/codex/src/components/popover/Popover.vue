@@ -1,12 +1,5 @@
 <template>
 	<teleport :to="computedTarget" :disabled="renderInPlace">
-		<!-- Focus trap start -->
-		<div
-			v-if="open"
-			ref="focusTrapStart"
-			tabindex="0"
-			@focus="focusLast"
-		/>
 		<transition :name="transitionName" appear>
 			<div
 				v-if="open"
@@ -26,6 +19,13 @@
 					v-bind="$attrs"
 					@click="onPanelClick"
 				>
+					<!-- Focus trap start. -->
+					<div
+						ref="focusTrapStart"
+						class="cdx-popover-focus-trap"
+						tabindex="0"
+						@focus="focusLast"
+					/>
 					<div
 						ref="focusHolder"
 						class="cdx-popover-focus-trap"
@@ -110,16 +110,16 @@
 						class="cdx-popover__arrow"
 						:style="arrowStyles"
 					/>
+					<!-- Focus trap end -->
+					<div
+						ref="focusTrapEnd"
+						class="cdx-popover-focus-trap"
+						tabindex="0"
+						@focus="focusFirst"
+					/>
 				</div>
 			</div>
 		</transition>
-		<!-- Focus trap end -->
-		<div
-			v-if="open"
-			ref="focusTrapEnd"
-			tabindex="0"
-			@focus="focusFirst"
-		/>
 	</teleport>
 </template>
 

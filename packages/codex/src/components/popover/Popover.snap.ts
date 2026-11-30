@@ -5,16 +5,17 @@ exports[`Popover > matches the snapshot > Case 0 Basic usage 1`] = `
   disabled="true"
   to="body"
 >
-  <!-- Focus trap start -->
-  <div
-    tabindex="0"
-  />
   <div
     class="cdx-popover__backdrop cdx-popover-floating-enter-from cdx-popover-floating-enter-active"
   >
     <div
       class="cdx-popover"
     >
+      <!-- Focus trap start. -->
+      <div
+        class="cdx-popover-focus-trap"
+        tabindex="0"
+      />
       <div
         class="cdx-popover-focus-trap"
         tabindex="-1"
@@ -33,12 +34,13 @@ exports[`Popover > matches the snapshot > Case 0 Basic usage 1`] = `
         class="cdx-popover__arrow"
         style="left: 0px; top: 0px; right: 0px; bottom: 0px; transform: none;"
       />
+      <!-- Focus trap end -->
+      <div
+        class="cdx-popover-focus-trap"
+        tabindex="0"
+      />
     </div>
   </div>
-  <!-- Focus trap end -->
-  <div
-    tabindex="0"
-  />
 </teleport-stub>
 `;
 
@@ -47,16 +49,17 @@ exports[`Popover > matches the snapshot > Case 1 With title 1`] = `
   disabled="true"
   to="body"
 >
-  <!-- Focus trap start -->
-  <div
-    tabindex="0"
-  />
   <div
     class="cdx-popover__backdrop cdx-popover-floating-enter-from cdx-popover-floating-enter-active"
   >
     <div
       class="cdx-popover"
     >
+      <!-- Focus trap start. -->
+      <div
+        class="cdx-popover-focus-trap"
+        tabindex="0"
+      />
       <div
         class="cdx-popover-focus-trap"
         tabindex="-1"
@@ -92,12 +95,13 @@ exports[`Popover > matches the snapshot > Case 1 With title 1`] = `
         class="cdx-popover__arrow"
         style="left: 0px; top: 0px; right: 0px; bottom: 0px; transform: none;"
       />
+      <!-- Focus trap end -->
+      <div
+        class="cdx-popover-focus-trap"
+        tabindex="0"
+      />
     </div>
   </div>
-  <!-- Focus trap end -->
-  <div
-    tabindex="0"
-  />
 </teleport-stub>
 `;
 
@@ -106,16 +110,17 @@ exports[`Popover > matches the snapshot > Case 2 With icon 1`] = `
   disabled="true"
   to="body"
 >
-  <!-- Focus trap start -->
-  <div
-    tabindex="0"
-  />
   <div
     class="cdx-popover__backdrop cdx-popover-floating-enter-from cdx-popover-floating-enter-active"
   >
     <div
       class="cdx-popover"
     >
+      <!-- Focus trap start. -->
+      <div
+        class="cdx-popover-focus-trap"
+        tabindex="0"
+      />
       <div
         class="cdx-popover-focus-trap"
         tabindex="-1"
@@ -165,12 +170,13 @@ exports[`Popover > matches the snapshot > Case 2 With icon 1`] = `
         class="cdx-popover__arrow"
         style="left: 0px; top: 0px; right: 0px; bottom: 0px; transform: none;"
       />
+      <!-- Focus trap end -->
+      <div
+        class="cdx-popover-focus-trap"
+        tabindex="0"
+      />
     </div>
   </div>
-  <!-- Focus trap end -->
-  <div
-    tabindex="0"
-  />
 </teleport-stub>
 `;
 
@@ -179,16 +185,17 @@ exports[`Popover > matches the snapshot > Case 3 With close button 1`] = `
   disabled="true"
   to="body"
 >
-  <!-- Focus trap start -->
-  <div
-    tabindex="0"
-  />
   <div
     class="cdx-popover__backdrop cdx-popover-floating-enter-from cdx-popover-floating-enter-active"
   >
     <div
       class="cdx-popover"
     >
+      <!-- Focus trap start. -->
+      <div
+        class="cdx-popover-focus-trap"
+        tabindex="0"
+      />
       <div
         class="cdx-popover-focus-trap"
         tabindex="-1"
@@ -247,12 +254,13 @@ exports[`Popover > matches the snapshot > Case 3 With close button 1`] = `
         class="cdx-popover__arrow"
         style="left: 0px; top: 0px; right: 0px; bottom: 0px; transform: none;"
       />
+      <!-- Focus trap end -->
+      <div
+        class="cdx-popover-focus-trap"
+        tabindex="0"
+      />
     </div>
   </div>
-  <!-- Focus trap end -->
-  <div
-    tabindex="0"
-  />
 </teleport-stub>
 `;
 
@@ -261,16 +269,17 @@ exports[`Popover > matches the snapshot > Case 4 With custom close button label 
   disabled="true"
   to="body"
 >
-  <!-- Focus trap start -->
-  <div
-    tabindex="0"
-  />
   <div
     class="cdx-popover__backdrop cdx-popover-floating-enter-from cdx-popover-floating-enter-active"
   >
     <div
       class="cdx-popover"
     >
+      <!-- Focus trap start. -->
+      <div
+        class="cdx-popover-focus-trap"
+        tabindex="0"
+      />
       <div
         class="cdx-popover-focus-trap"
         tabindex="-1"
@@ -329,12 +338,13 @@ exports[`Popover > matches the snapshot > Case 4 With custom close button label 
         class="cdx-popover__arrow"
         style="left: 0px; top: 0px; right: 0px; bottom: 0px; transform: none;"
       />
+      <!-- Focus trap end -->
+      <div
+        class="cdx-popover-focus-trap"
+        tabindex="0"
+      />
     </div>
   </div>
-  <!-- Focus trap end -->
-  <div
-    tabindex="0"
-  />
 </teleport-stub>
 `;
 
@@ -343,16 +353,17 @@ exports[`Popover > matches the snapshot > Case 5 With primary action 1`] = `
   disabled="true"
   to="body"
 >
-  <!-- Focus trap start -->
-  <div
-    tabindex="0"
-  />
   <div
     class="cdx-popover__backdrop cdx-popover-floating-enter-from cdx-popover-floating-enter-active"
   >
     <div
       class="cdx-popover"
     >
+      <!-- Focus trap start. -->
+      <div
+        class="cdx-popover-focus-trap"
+        tabindex="0"
+      />
       <div
         class="cdx-popover-focus-trap"
         tabindex="-1"
@@ -390,12 +401,13 @@ exports[`Popover > matches the snapshot > Case 5 With primary action 1`] = `
         class="cdx-popover__arrow"
         style="left: 0px; top: 0px; right: 0px; bottom: 0px; transform: none;"
       />
+      <!-- Focus trap end -->
+      <div
+        class="cdx-popover-focus-trap"
+        tabindex="0"
+      />
     </div>
   </div>
-  <!-- Focus trap end -->
-  <div
-    tabindex="0"
-  />
 </teleport-stub>
 `;
 
@@ -404,16 +416,17 @@ exports[`Popover > matches the snapshot > Case 6 With default action 1`] = `
   disabled="true"
   to="body"
 >
-  <!-- Focus trap start -->
-  <div
-    tabindex="0"
-  />
   <div
     class="cdx-popover__backdrop cdx-popover-floating-enter-from cdx-popover-floating-enter-active"
   >
     <div
       class="cdx-popover"
     >
+      <!-- Focus trap start. -->
+      <div
+        class="cdx-popover-focus-trap"
+        tabindex="0"
+      />
       <div
         class="cdx-popover-focus-trap"
         tabindex="-1"
@@ -451,12 +464,13 @@ exports[`Popover > matches the snapshot > Case 6 With default action 1`] = `
         class="cdx-popover__arrow"
         style="left: 0px; top: 0px; right: 0px; bottom: 0px; transform: none;"
       />
+      <!-- Focus trap end -->
+      <div
+        class="cdx-popover-focus-trap"
+        tabindex="0"
+      />
     </div>
   </div>
-  <!-- Focus trap end -->
-  <div
-    tabindex="0"
-  />
 </teleport-stub>
 `;
 
@@ -465,16 +479,17 @@ exports[`Popover > matches the snapshot > Case 7 With stacked actions 1`] = `
   disabled="true"
   to="body"
 >
-  <!-- Focus trap start -->
-  <div
-    tabindex="0"
-  />
   <div
     class="cdx-popover__backdrop cdx-popover-floating-enter-from cdx-popover-floating-enter-active"
   >
     <div
       class="cdx-popover"
     >
+      <!-- Focus trap start. -->
+      <div
+        class="cdx-popover-focus-trap"
+        tabindex="0"
+      />
       <div
         class="cdx-popover-focus-trap"
         tabindex="-1"
@@ -519,12 +534,13 @@ exports[`Popover > matches the snapshot > Case 7 With stacked actions 1`] = `
         class="cdx-popover__arrow"
         style="left: 0px; top: 0px; right: 0px; bottom: 0px; transform: none;"
       />
+      <!-- Focus trap end -->
+      <div
+        class="cdx-popover-focus-trap"
+        tabindex="0"
+      />
     </div>
   </div>
-  <!-- Focus trap end -->
-  <div
-    tabindex="0"
-  />
 </teleport-stub>
 `;
 
@@ -533,16 +549,17 @@ exports[`Popover > matches the snapshot > Case 8 With header and footer slots 1`
   disabled="true"
   to="body"
 >
-  <!-- Focus trap start -->
-  <div
-    tabindex="0"
-  />
   <div
     class="cdx-popover__backdrop cdx-popover-floating-enter-from cdx-popover-floating-enter-active"
   >
     <div
       class="cdx-popover"
     >
+      <!-- Focus trap start. -->
+      <div
+        class="cdx-popover-focus-trap"
+        tabindex="0"
+      />
       <div
         class="cdx-popover-focus-trap"
         tabindex="-1"
@@ -575,12 +592,13 @@ exports[`Popover > matches the snapshot > Case 8 With header and footer slots 1`
         class="cdx-popover__arrow"
         style="left: 0px; top: 0px; right: 0px; bottom: 0px; transform: none;"
       />
+      <!-- Focus trap end -->
+      <div
+        class="cdx-popover-focus-trap"
+        tabindex="0"
+      />
     </div>
   </div>
-  <!-- Focus trap end -->
-  <div
-    tabindex="0"
-  />
 </teleport-stub>
 `;
 
@@ -589,16 +607,17 @@ exports[`Popover > matches the snapshot > Case 9 With hidden arrow 1`] = `
   disabled="true"
   to="body"
 >
-  <!-- Focus trap start -->
-  <div
-    tabindex="0"
-  />
   <div
     class="cdx-popover__backdrop cdx-popover-floating-enter-from cdx-popover-floating-enter-active"
   >
     <div
       class="cdx-popover"
     >
+      <!-- Focus trap start. -->
+      <div
+        class="cdx-popover-focus-trap"
+        tabindex="0"
+      />
       <div
         class="cdx-popover-focus-trap"
         tabindex="-1"
@@ -614,11 +633,12 @@ exports[`Popover > matches the snapshot > Case 9 With hidden arrow 1`] = `
       </div>
       <!--v-if-->
       <!--v-if-->
+      <!-- Focus trap end -->
+      <div
+        class="cdx-popover-focus-trap"
+        tabindex="0"
+      />
     </div>
   </div>
-  <!-- Focus trap end -->
-  <div
-    tabindex="0"
-  />
 </teleport-stub>
 `;

@@ -107,6 +107,10 @@ export default function useFocusTrap(
 		}
 
 		for ( const candidate of candidates ) {
+			// Skip the start and end sentinel divs and focus the next real control instead.
+			if ( candidate === focusTrapStart.value || candidate === focusTrapEnd.value ) {
+				continue;
+			}
 			// Try to focus each element.
 			candidate.focus( { preventScroll } );
 			// Once it works, return true.
