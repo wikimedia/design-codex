@@ -433,13 +433,22 @@ describe( 'MenuButton', () => {
 			const firstItem = getMenuItemElements( wrapper )[ 0 ] as HTMLElement;
 			// A menu that Floating UI has not positioned yet cannot take focus.
 			vi.spyOn( firstItem, 'focus' ).mockImplementationOnce( () => undefined );
-			await openWithEnter( wrapper );
-			expect( document.activeElement ).not.toBe( firstItem );
+			// The jsdom frame timer can fire during `flushPromises()` on a slow host.
+			// Thus hold the frame callbacks and run them in the test.
+			const frameCallbacks: FrameRequestCallback[] = [];
+			vi.stubGlobal(
+				'requestAnimationFrame',
+				( callback: FrameRequestCallback ) => frameCallbacks.push( callback )
+			);
+			try {
+				await openWithEnter( wrapper );
+				expect( document.activeElement ).not.toBe( firstItem );
 
-			await new Promise( ( resolve ) => {
-				requestAnimationFrame( resolve );
-			} );
-			expect( document.activeElement ).toBe( firstItem );
+				frameCallbacks.forEach( ( callback ) => callback( performance.now() ) );
+				expect( document.activeElement ).toBe( firstItem );
+			} finally {
+				vi.unstubAllGlobals();
+			}
 		} );
 
 		it( 'opens the menu on a mouse click after a keyboard selection with no click', async () => {
