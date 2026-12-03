@@ -99,6 +99,12 @@ export default defineComponent( {
 		}
 
 		function onKeyUp() {
+			// Keyup fires on whichever element has focus when the key is released. Only
+			// activate when keydown happened on this button, so moving focus here between
+			// keydown and keyup does not click it.
+			if ( !isActive.value ) {
+				return;
+			}
 			setActive( false );
 			// Trigger a click. We do this instead of emitting a click event to trigger native
 			// events, like form submission.

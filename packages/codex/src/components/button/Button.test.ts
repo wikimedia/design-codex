@@ -82,5 +82,20 @@ describe( 'Button', () => {
 			await wrapper.get( 'button' ).trigger( 'blur' );
 			expect( wrapper.element.classList ).not.toContain( 'cdx-button--is-active' );
 		} );
+
+		it.each( [ 'Enter', ' ' ] )( 'clicks on %j keyup after keydown on this button', async ( key ) => {
+			const wrapper = shallowMount( CdxButton );
+			await wrapper.get( 'button' ).trigger( 'keydown', { key } );
+			await wrapper.get( 'button' ).trigger( 'keyup', { key } );
+			expect( wrapper.emitted().click ).toHaveLength( 1 );
+		} );
+
+		// Keyup is delivered to whichever element is focused when the key is released.
+		// A keydown that started elsewhere must not activate this button.
+		it.each( [ 'Enter', ' ' ] )( 'does not click on %j keyup without a keydown on this button', async ( key ) => {
+			const wrapper = shallowMount( CdxButton );
+			await wrapper.get( 'button' ).trigger( 'keyup', { key } );
+			expect( wrapper.emitted().click ).toBeFalsy();
+		} );
 	} );
 } );
