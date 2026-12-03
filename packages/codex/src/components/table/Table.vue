@@ -1135,6 +1135,13 @@ export default defineComponent( {
 			}
 		}
 
+		// The CSS-only sort button can also carry the `.cdx-button` classes (as in Codex PHP),
+		// whose `justify-content: center` would move the label away from the column's content.
+		// The extra class makes this win whatever order the stylesheets are loaded in.
+		.cdx-table__table__sort-button {
+			justify-content: flex-start;
+		}
+
 		// Modifiers for table cells (th and td). Note that the extra class selector is needed to
 		// override styles placed on .cdx-table__table th/td above.
 		.cdx-table__table__cell {
