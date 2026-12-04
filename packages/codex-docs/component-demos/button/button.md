@@ -595,6 +595,22 @@ If your element behaves like a button (triggering an action or event), you shoul
 `role="button"` to the element if that role is allowed. Visit the [ARIA Authoring Practices Guide on buttons](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
 for more information.
 
+##### Keyboard behavior
+
+The classes only change how the element looks. The element keeps its native keyboard behavior,
+which is different from the Vue Button:
+
+- A link activates when the <kbd>Enter</kbd> key is pressed down (on `keydown`). The Vue Button
+  activates when the <kbd>Enter</kbd> or <kbd>Space</kbd> key is released (on `keyup`).
+- A link does not respond to the <kbd>Space</kbd> key. If you add `role="button"`, you must also
+  handle the <kbd>Space</kbd> key yourself: activate the element on `keyup`, and prevent the default
+  page scroll on `keydown`.
+- If your script enhances the element to open a Popover, Dialog or menu, focus moves before the
+  key is released. The `keyup` event then goes to the newly focused element.
+
+The Vue Button ignores a `keyup` when the `keydown` did not happen on the same button. Do the same
+in your own key handlers: act on `keyup` only when the `keydown` happened on the same element.
+
 <cdx-demo-wrapper>
 <template v-slot:demo>
 	<div>
