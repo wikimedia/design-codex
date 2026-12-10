@@ -325,5 +325,5 @@ export type CardSeparation = typeof CardSeparations[ number ];
 /** @public */
 export type CardThumbnailSize = typeof CardThumbnailSizes[ number ];
 
-// TODO: Mark as @public and export in lib.ts when Skeleton leaves WIP.
+/** @public */
 export type SkeletonShape = typeof SkeletonShapes[ number ];

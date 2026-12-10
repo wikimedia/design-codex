@@ -26,8 +26,7 @@
 </template>
 
 <script lang="ts" setup>
-// eslint-disable-next-line no-restricted-imports
-import CdxSkeleton from '../components-wip/skeleton/Skeleton.vue';
+import { CdxSkeleton } from '../lib';
 </script>
 
 <style lang="less">

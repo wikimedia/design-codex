@@ -50,6 +50,7 @@ import type {
 	PrimaryModalAction,
 	SearchResult,
 	SearchResultClickEvent,
+	SkeletonShape,
 	StatusType,
 	TableColumn,
 	TableRow,
@@ -89,6 +90,7 @@ import CdxRadio from './components/radio/Radio.vue';
 import CdxSearchInput from './components/search-input/SearchInput.vue';
 import CdxSearchResultTitle from './components/search-result-title/SearchResultTitle.vue';
 import CdxSelect from './components/select/Select.vue';
+import CdxSkeleton from './components/skeleton/Skeleton.vue';
 import CdxTab from './components/tab/Tab.vue';
 import CdxTable from './components/table/Table.vue';
 import CdxTabs from './components/tabs/Tabs.vue';
@@ -148,6 +150,7 @@ export {
 	CdxSearchInput,
 	CdxSearchResultTitle,
 	CdxSelect,
+	CdxSkeleton,
 	CdxTable,
 	CdxTab,
 	CdxTabs,
@@ -203,6 +206,7 @@ export {
 	MenuItemLanguageData,
 	SearchResult,
 	SearchResultClickEvent,
+	SkeletonShape,
 	StatusType,
 	Thumbnail,
 	ModalAction,
