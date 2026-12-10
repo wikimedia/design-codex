@@ -133,7 +133,7 @@ module.exports = defineConfig( [
 		extends: [ wikimedia( 'vue3/common', 'client/common' ) ],
 		rules: {
 			'vue/no-unsupported-features': [ 'error', {
-				version: '^3.5.13'
+				version: '^3.5.45'
 			} ],
 			'vue/component-name-in-template-casing': [ 'error', 'kebab-case' ],
 			'vue/custom-event-name-casing': [ 'error', 'kebab-case' ],
@@ -219,7 +219,7 @@ module.exports = defineConfig( [
 		files: [ 'packages/codex/src/**/*.vue' ],
 		rules: {
 			'vue/no-unsupported-features': [ 'error', {
-				version: '^3.5.13'
+				version: '^3.5.45'
 			} ],
 			'vue/component-name-in-template-casing': [ 'error', 'kebab-case' ],
 			'vue/max-len': [ 'warn', {
