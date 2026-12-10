@@ -31919,11 +31919,11 @@
 		},
 		"packages/codex": {
 			"name": "@wikimedia/codex",
-			"version": "2.8.0",
+			"version": "2.9.0",
 			"license": "GPL-2.0+",
 			"dependencies": {
 				"@floating-ui/vue": "1.0.6",
-				"@wikimedia/codex-icons": "2.8.0"
+				"@wikimedia/codex-icons": "2.9.0"
 			},
 			"devDependencies": {
 				"@types/rtlcss": "3.5.4",
@@ -31958,7 +31958,7 @@
 		},
 		"packages/codex-design-tokens": {
 			"name": "@wikimedia/codex-design-tokens",
-			"version": "2.8.0",
+			"version": "2.9.0",
 			"license": "GPL-2.0+",
 			"devDependencies": {
 				"change-case": "5.4.4",
@@ -33486,7 +33486,7 @@
 		},
 		"packages/codex-icons": {
 			"name": "@wikimedia/codex-icons",
-			"version": "2.8.0",
+			"version": "2.9.0",
 			"license": "MIT",
 			"devDependencies": {
 				"@rollup/plugin-typescript": "12.1.2",
