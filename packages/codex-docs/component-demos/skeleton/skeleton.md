@@ -231,6 +231,14 @@ The Skeleton adds the text a moment after it appears, so that screen readers ann
 text stays while the Skeleton is shown, and goes away with it. If loading fails, replace the
 Skeletons with an error message, so that "Loading" doesn't stay on the page.
 
+If parts of the area load at different times, set `announce` on the Skeleton that stays on the
+page longest. When that Skeleton is removed, the "Loading" text goes away, even if other Skeletons
+are still shown.
+
+The Skeleton doesn't announce when the content has loaded. If screen reader users need to know
+this, for example after a search, announce it yourself, for example with a `role="status"` region
+outside the Skeletons.
+
 ### CSS-only version
 
 #### Markup structure
