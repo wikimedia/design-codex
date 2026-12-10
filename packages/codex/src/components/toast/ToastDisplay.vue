@@ -452,8 +452,8 @@ export default defineComponent( {
 	left: @size-half;
 	z-index: @z-index-toast-notification;
 	box-sizing: @box-sizing-base;
-	width: calc( 100% - 2 * @spacing-100 );
-	max-width: calc( 100% - 2 * @spacing-100 );
+	width: calc( @size-full - 2 * @spacing-100 );
+	max-width: calc( @size-full - 2 * @spacing-100 );
 	transform: translateX( -@spacing-half );
 
 	@media screen and ( min-width: @min-width-breakpoint-tablet ) {
@@ -478,7 +478,7 @@ export default defineComponent( {
 		// it stays on the same row. If not, it moves to its own row instead of squeezing
 		// the text.
 		.cdx-message__content {
-			max-width: calc( 100% - @size-icon-medium - @spacing-50 );
+			max-width: calc( @size-full - @size-icon-medium - @spacing-50 );
 		}
 
 		// On its own row, align the action button to the end, like the actions in Dialog
