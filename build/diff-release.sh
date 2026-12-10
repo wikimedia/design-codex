@@ -67,5 +67,15 @@ do
 	rm -f $TARBALL
 done
 
+# Print a list of added, removed and changed files before the full diff.
+echo "Summary of changes from $OLD_VERSION to $NEWREV:"
+cd tmp-diff-release
+diff -r -q $OLD_VERSION $NEWREV | sed -E \
+	-e "s#^Only in $OLD_VERSION/(.*): (.*)#  Removed: \1/\2#" \
+	-e "s#^Only in $NEWREV/(.*): (.*)#  Added:   \1/\2#" \
+	-e "s#^Files $OLD_VERSION/(.*) and .* differ#  Changed: \1#" || true
+cd "$MAINDIR"
+echo
+
 diff --color=always -u -r tmp-diff-release/$OLD_VERSION tmp-diff-release/$NEWREV || true
 rm -rf tmp-diff-release
