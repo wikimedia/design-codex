@@ -6,7 +6,6 @@
 				v-if="loading"
 				key="skeleton"
 				class="skeleton-card-demo__skeleton cdx-card"
-				aria-busy="true"
 			>
 				<cdx-skeleton
 					shape="rectangle"

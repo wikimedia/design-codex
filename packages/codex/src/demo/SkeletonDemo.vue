@@ -11,7 +11,7 @@
 		<cdx-skeleton shape="rectangle" :announce="true" />
 
 		<h3>Card skeleton</h3>
-		<div class="cdx-skeleton-demo__card cdx-card" aria-busy="true">
+		<div class="cdx-skeleton-demo__card cdx-card">
 			<cdx-skeleton
 				shape="rectangle"
 				class="cdx-skeleton-demo__thumbnail"

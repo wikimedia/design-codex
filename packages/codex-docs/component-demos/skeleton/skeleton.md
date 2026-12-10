@@ -224,6 +224,9 @@ Set the `announce` prop on exactly one Skeleton in each loading area, so screen 
 "Loading" only once. To say what is loading, set the `statusText` prop, for example to
 "Loading search results".
 
+Don't set `aria-busy="true"` on an element that contains the Skeleton with `announce`. Some
+screen readers don't announce changes inside a busy element, so they would not say "Loading".
+
 The Skeleton adds the text a moment after it appears, so that screen readers announce it. The
 text stays while the Skeleton is shown, and goes away with it. If loading fails, replace the
 Skeletons with an error message, so that "Loading" doesn't stay on the page.

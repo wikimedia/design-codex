@@ -1,5 +1,5 @@
 <template>
-	<div class="skeleton-text-demo" aria-busy="true">
+	<div class="skeleton-text-demo">
 		<cdx-skeleton class="skeleton-text-demo__title" :announce="true" />
 		<cdx-skeleton />
 		<cdx-skeleton />
