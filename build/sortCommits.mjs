@@ -23,29 +23,45 @@ function categorizeCommits( commits ) {
 
 	// Categorize commits based on their prefix.
 	commits.forEach( ( commit ) => {
-		// Map commit prefixes to their corresponding categories.
+		// Map prefix words to their categories. The key order sets the priority
+		// when a prefix has more than one of these words.
 		const prefixToCategoryMap = {
 			breaking: 'breaking',
-			deprecat: 'deprecating',
+			deprecating: 'deprecating',
 			feature: 'features',
+			features: 'features',
 			style: 'styles',
+			styles: 'styles',
 			token: 'tokens',
+			tokens: 'tokens',
 			icon: 'icons',
+			icons: 'icons',
 			code: 'code',
-			demo: 'code',
 			build: 'build',
 			test: 'build',
+			tests: 'build',
+			deps: 'build',
+			eslint: 'build',
+			stylelint: 'build',
+			jest: 'build',
+			vitest: 'build',
+			nvmrc: 'build',
+			'.nvmrc': 'build',
+			demo: 'docs',
+			demos: 'docs',
 			doc: 'docs',
+			docs: 'docs',
 			readme: 'docs'
 		};
 		// Extract the commit prefix (text before the colon in the commit subject line).
 		const match = commit.match( /^- ([^:]+):/ );
 		const commitPrefix = match ? match[ 1 ].toLowerCase() : '';
 
-		// Find the matching prefix.
-		// A match is found when the commit prefix includes any keys from the prefixToCategoryMap.
+		// Match whole words only, so that a component name like "Codex" doesn't match "code".
+		// The split also removes the brackets of "[BREAKING CHANGE]" and "[DEPRECATING CHANGE]".
+		const prefixWords = commitPrefix.split( /[\s,[\]-]+/ );
 		const matchingPrefix = Object.keys( prefixToCategoryMap ).find(
-			( candidatePrefix ) => commitPrefix.includes( candidatePrefix )
+			( candidatePrefix ) => prefixWords.includes( candidatePrefix )
 		);
 		// Determine the category.
 		const category = matchingPrefix ? prefixToCategoryMap[ matchingPrefix ] : 'other';
