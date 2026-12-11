@@ -38,6 +38,10 @@ All patches must meet the following requirements:
     `styles, docs, Button: Fix Button styles and document new convention`.
   - Deprecating and breaking changes are prefixed with `[DEPRECATING CHANGE]` or
     `[BREAKING CHANGE]`, e.g. `[BREAKING CHANGE] Button: Remove primary button functionality`.
+  - Add the type of change to a component prefix, so that the release script can sort the commit
+    in the changelog: `feature`, `styles`, `tokens`, `icons`, `code`, `build`, `tests` or `docs`.
+    For example, `Skeleton, feature: Add the component` or `Toast, styles: Fix the padding`. The
+    first type in the list above wins when a prefix has more than one.
   - Follow the [MediaWiki commit message guidelines](https://www.mediawiki.org/wiki/Gerrit/Commit_message_guidelines).
 - **Clean code:** Code will only be merged when it follows [MediaWiki code conventions](https://www.mediawiki.org/wiki/Manual:Coding_conventions). TODO comment tags should include a relevant task number.
 

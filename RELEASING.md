@@ -69,9 +69,10 @@ git pull
 The script creates a new branch, starts a commit to update the version number in the right places,
 and adds the changes in that release to `CHANGELOG.md`.
 
-4: Changes in `CHANGELOG.md` are automatically sorted based on commit prefixes, but may need to be
-manually organized into the following categories: Features, Styles (includes tokens), Icons, Code,
-Documentation. List any new design tokens.
+4: The script sorts the changes in `CHANGELOG.md` into sections by their commit prefix: Breaking
+changes, Deprecating changes, Features, Styles, Tokens, Icons, Code, Build and Documentation.
+Commits that it can't sort go to an "Unsorted" section at the end. Move each of them to the correct
+section, then remove the "Unsorted" heading. List any new design tokens.
 
 For any deprecating or breaking changes, below the relevant commit message, add a bulleted list
 describing the changes and how to handle them in a codebase that implements Codex:
