@@ -38,7 +38,8 @@
 		"lint:js": "npm run lint:scripts",
 		"lint:stylelint": "npm run lint:styles",
 		"quick-build": "npm run build:vite -w @wikimedia/codex",
-		"test": "npm run lint && npm run test --workspaces --if-present && ./build/diff-css.sh"
+		"test": "npm run lint && npm run test:build && npm run test --workspaces --if-present && ./build/diff-css.sh",
+		"test:build": "node --test build/"
 	},
 	"devDependencies": {
 		"@eslint/markdown": "8.0.3",

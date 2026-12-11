@@ -1,4 +1,5 @@
-import { stdin } from 'node:process';
+import { argv, stdin } from 'node:process';
+import { pathToFileURL } from 'node:url';
 
 /**
  * Categorize commits based on their prefix and return the formatted changelog.
@@ -6,7 +7,7 @@ import { stdin } from 'node:process';
  * @param {string[]} commits Array of commit messages
  * @return {string} Formatted changelog text
  */
-function categorizeCommits( commits ) {
+export function categorizeCommits( commits ) {
 	// Initialize categories
 	const categories = {
 		breaking: [],
@@ -102,16 +103,20 @@ function categorizeCommits( commits ) {
 	return changelog;
 }
 
-// Process the chunk of data from standard input (stdin).
-let data = '';
-stdin.on( 'data', ( chunk ) => {
-	data += chunk;
-} );
+// Read commits from standard input (stdin) only when the file runs as a script.
+// Tests import the file and call categorizeCommits() directly.
+if ( import.meta.url === pathToFileURL( argv[ 1 ] ).href ) {
+	// Process the chunk of data from standard input (stdin).
+	let data = '';
+	stdin.on( 'data', ( chunk ) => {
+		data += chunk;
+	} );
 
-// When all input is received
-stdin.on( 'end', () => {
-	// Split the commits into lines and filter out empty lines.
-	const inputCommits = data.split( '\n' ).filter( ( line ) => line.trim() );
-	// Process and output the results to stdout using `console.log`.
-	console.log( categorizeCommits( inputCommits ) );
-} );
+	// When all input is received
+	stdin.on( 'end', () => {
+		// Split the commits into lines and filter out empty lines.
+		const inputCommits = data.split( '\n' ).filter( ( line ) => line.trim() );
+		// Process and output the results to stdout using `console.log`.
+		console.log( categorizeCommits( inputCommits ) );
+	} );
+}
