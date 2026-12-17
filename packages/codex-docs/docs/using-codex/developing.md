@@ -604,6 +604,68 @@ to reference the appropriate Codex color token instead of hardcoding values in y
 }
 ```
 
+### Internationalization (i18n)
+Some Codex components contain interface text that is the same across features, for example the
+"Select all rows" label of a Table or the "Search" button of a SearchInput. Codex ships English
+defaults for these messages. To show them in another language, provide an
+[i18n function](../components/types-and-constants#i18nfunction) to your application under the
+key `'CdxI18nFunction'`:
+
+```js
+app.provide( 'CdxI18nFunction', ( messageKey, ...params ) => {
+	// Return the translated string, or null to use the English default.
+} );
+```
+
+The function receives:
+- `messageKey`: The key of the message, for example `'cdx-table-select-all-label'`.
+  All keys are listed in `messageKeys.json` in the 'dist/' directory of the
+  [components package](#wikimedia-codex).
+- `params`: The values of the message's parameters, in order. Your function inserts them into the
+  translated string. In MediaWiki messages, the first value replaces `$1`, the second `$2`, and so
+  on.
+
+If the function returns `null` or `undefined` for a message key, or if no function is provided,
+the component uses its English default. For messages that can also be set through a prop, the
+prop value takes precedence over the provided message.
+
+#### Inside MediaWiki
+MediaWiki provides `mw.msg()` as the i18n function, together with translations of all Codex
+messages. Codex components used in MediaWiki show translated text by default.
+
+#### Outside MediaWiki
+Provide a function that wraps your own i18n library. Many i18n libraries return the message key
+when a translation is missing. Return `null` instead, so that the English default is used.
+For example, with [vue-i18n](https://vue-i18n.intlify.dev/):
+
+```js
+import { createApp } from 'vue';
+import { createI18n } from 'vue-i18n';
+
+const i18n = createI18n( {
+	locale: 'de',
+	messages: {
+		de: {
+			'cdx-table-select-all-label': 'Alle Zeilen auswählen'
+		}
+	}
+} );
+
+const app = createApp( App );
+app.use( i18n );
+app.provide( 'CdxI18nFunction', ( messageKey, ...params ) => {
+	if ( !i18n.global.te( messageKey ) ) {
+		// Return null so that Codex uses the English default.
+		return null;
+	}
+	return i18n.global.t( messageKey, params );
+} );
+```
+
+vue-i18n inserts the parameters into `{0}`, `{1}` and so on.
+
+For right-to-left languages, also refer to [Bidirectionality](#bidirectionality).
+
 ### Bidirectionality
 Codex has limited support for [bidirectional text](https://en.wikipedia.org/wiki/Bidirectional_text).
 It supports pages that are entirely in a left-to-right (LTR) script, or pages that are entirely

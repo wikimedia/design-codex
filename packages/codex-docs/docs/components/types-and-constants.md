@@ -150,9 +150,17 @@ type HTMLDirection = 'ltr' | 'rtl';
 ```
 
 ### I18nFunction
+
+Function that an application provides under the key `'CdxI18nFunction'` to translate Codex
+messages. It returns `null` to use the English default. Refer to
+[Internationalization](../using-codex/developing#internationalization).
+
 ```ts
 export type I18nFunction = ( messageKey: I18nMessageKey, ...params: any[] ) => string | null;
 ```
+
+**I18nMessageKey** is the union of the keys of all interface messages that Codex uses. All keys are
+listed in `messageKeys.json` in the 'dist/' directory of the `@wikimedia/codex` package.
 
 ### Icon
 

@@ -449,7 +449,8 @@ that do the following:
 
 In MediaWiki core, we provide `mw.msg()` as the i18n function, along with translated strings for all
 relevant messages, so users of Codex inside MediaWiki will get translated text for these strings by
-default.
+default. To learn how applications provide an i18n function, inside or outside MediaWiki, visit
+[Internationalization](../using-codex/developing#internationalization).
 
 ### Adding a new message
 
